@@ -57,12 +57,44 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .footer{display:flex;justify-content:space-between;gap:10px;color:#a0aaa1;font-size:10px;margin-top:22px;padding:0 3px}
 @media(max-width:980px){.main-grid{grid-template-columns:1fr}.month-day{min-height:104px}}
 @media(max-width:620px){
-.app{padding:18px 12px 32px}.topbar{margin-bottom:16px}.today-pill{font-size:10px;padding:8px 10px}
-.panel{padding:15px;border-radius:18px}.month-grid,.calendar-legend{display:none}.mobile-day-list{display:block}.month-panel .panel-head{align-items:center;margin-bottom:14px}.month-controls{gap:5px}.month-controls .week-label{font-size:17px;min-width:112px}.icon-btn{width:34px;height:34px}.month-day{min-height:82px!important;padding:5px 4px}
-.month-day .day-number{font-size:11px}.day-head{gap:3px;margin-bottom:5px}.day-mark{font-size:7px;padding:2px 3px}.month-entry{font-size:9px;padding:3px 4px;line-height:1.3}
-.holiday-name{display:none}
-.month-weekday{font-size:9px}.panel-head{align-items:flex-start}.footer{flex-direction:column}
-.recent-item{grid-template-columns:62px 1fr 24px;gap:7px}.recent-date{font-size:10px}.recent-text{font-size:11px}
+ .app{padding:12px 10px 26px;max-width:100%;overflow:hidden}
+ .topbar{margin-bottom:12px;gap:8px;align-items:center}
+ .logo{width:36px;height:36px;border-radius:11px;font-size:17px}
+ .brand{gap:9px}.brand-name{font-size:14px}.brand-sub{font-size:9px;letter-spacing:.8px}
+ .today-pill{font-size:10px;padding:7px 9px;white-space:nowrap}
+ /* 모바일에서는 식단 입력창을 먼저 보여준다 */
+ .main-grid{display:flex;flex-direction:column;gap:12px}
+ .side-stack{order:-1;width:100%;gap:12px}
+ .month-panel{order:1;width:100%}
+ .panel{width:100%;padding:14px;border-radius:16px}
+ .panel-head{align-items:flex-start;gap:8px;margin-bottom:13px}
+ .panel-title{font-size:16px}.panel-caption{font-size:10px;line-height:1.45}
+ .form-panel .panel-head{margin-bottom:12px}
+ .selected-date{display:block;width:100%;font-size:12px;padding:10px 11px}
+ .fields{gap:10px;margin-top:12px!important}
+ .field label{font-size:12px;margin-bottom:6px}
+ .meal-label .meal-caption{font-size:10px}
+ .field input,.field textarea{font-size:16px;padding:12px;border-radius:10px}
+ .field textarea{min-height:72px;max-height:110px}
+ .save-btn{min-height:48px;font-size:14px;margin-top:12px}
+ .form-hint{font-size:10px;margin-top:8px}
+ .month-grid,.calendar-legend{display:none}
+ .mobile-day-list{display:grid;grid-template-columns:1fr;gap:7px}
+ .month-panel .panel-head{align-items:center;margin-bottom:12px}
+ .month-controls{gap:5px;flex-shrink:0}
+ .month-controls .week-label{font-size:16px;min-width:104px}
+ .icon-btn{width:38px;height:38px;font-size:20px;border-radius:11px}
+ .mobile-day-card{gap:10px;padding:11px 10px;margin:0;border-radius:12px;min-height:66px;align-items:center}
+ .mobile-day-card.is-selected{padding:10px 9px}
+ .mobile-date{width:48px;flex:0 0 48px}
+ .mobile-date strong{font-size:17px}.mobile-date span{font-size:11px}
+ .mobile-day-content{min-width:0}
+ .mobile-day-tags{gap:4px;margin-bottom:4px}
+ .mobile-tag{font-size:9px;padding:3px 5px}
+ .mobile-meal{font-size:12px;line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+ .mobile-meal b{min-width:34px;font-size:11px}
+ .mobile-no-meal{font-size:11px}
+ .footer{flex-direction:column;gap:4px;margin-top:15px;font-size:9px}
 }
 </style>
 </head>
