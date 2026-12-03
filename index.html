@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Table Note | 우리집 식단</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+:root{--bg:#f7f7f2;--paper:#fffefa;--ink:#26352e;--muted:#89958d;--line:#e9ede6;--green:#456b54;--green2:#dce9dd;--lime:#edf2df;--shadow:0 12px 35px rgba(44,65,48,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans','Noto Sans KR',sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1440px;margin:auto;padding:32px 34px 56px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:20px}
+.brand-name{font-size:16px;font-weight:800;letter-spacing:-.4px}.brand-sub{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:1.2px}
+.top-right{display:flex;align-items:center;gap:10px}.today-pill{border:1px solid var(--line);background:var(--paper);padding:10px 14px;border-radius:30px;font-size:12px;color:#65736a}
+.month-controls{display:flex;align-items:center;gap:8px}
+.month-controls .week-label{font-size:19px;font-weight:800;color:#344b3b;min-width:130px;text-align:center;letter-spacing:-.5px}
+.month-panel{margin-bottom:0}
+.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.mobile-day-list{display:none}
+.month-day{min-height:112px;border:1px solid var(--line);border-radius:12px;padding:8px;background:#fff;cursor:pointer;min-width:0}
+.month-day.blank{background:transparent;border-color:transparent;cursor:default}
+.month-day:hover:not(.blank){border-color:#b8cbb9}
+.month-day.is-today{background:#f3f7ef;border-color:#b7cbb6}
+.month-day.is-selected{outline:2px solid var(--green);outline-offset:1px}
+.day-head{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:7px}.month-day .day-number{font-size:14px;font-weight:800;color:#58665c}.day-mark{font-size:9px;font-weight:800;line-height:1.25;border-radius:5px;padding:3px 5px;white-space:nowrap}.holiday-mark{color:#c65350;background:#fff0ee}.reset-mark{color:#b65a35;background:#fff0e5}.special-mark{color:#9a5b19;background:#fff5df;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.month-day.sat .day-number{color:#477db7}.month-day.sun .day-number,.month-day.holiday .day-number{color:#d66a62}
+.holiday-name{display:none}
+.month-entry{font-size:11px;font-weight:600;color:#344b3b;background:#edf3e9;border:1px solid #e0e9dc;border-radius:6px;padding:3px 5px;margin-top:3px;overflow-wrap:anywhere;white-space:pre-line;line-height:1.25}
+.month-entry b{display:inline-block;margin-right:4px;padding:2px 5px;border-radius:4px;background:#dce9dd;color:#456b54;font-size:10px;font-weight:800}.month-entry.meal-empty{color:#a6afa6;background:#fafbf8;border-style:dashed;font-weight:500}.month-entry.meal-empty b{opacity:.9}.month-day.sat .month-entry b{background:#e7f0ff;color:#416fa8}.month-day.sun .month-entry b{background:#fff0ee;color:#c65350}.month-entry.reset-entry{background:#fff1df;border:1px solid #f1d8b7;color:#8b5421;font-weight:800}
+.month-entry.reset-entry b{background:#c7833e}
+.mobile-day-card{display:flex;gap:12px;padding:13px 12px;border:1px solid var(--line);border-radius:13px;background:#fff;margin-bottom:9px;cursor:pointer;align-items:flex-start}.mobile-day-card.is-selected{border:2px solid var(--green);background:#f4f8f1;padding:12px 11px}.mobile-date{width:58px;flex:0 0 58px}.mobile-date strong{display:block;font-size:19px;line-height:1.2}.mobile-date span{font-size:11px;color:var(--muted);font-weight:700}.mobile-date.sat strong{color:#477db7}.mobile-date.sun strong,.mobile-date.holiday strong{color:#d66a62}.mobile-day-content{flex:1;min-width:0}.mobile-day-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:5px}.mobile-tag{font-size:10px;font-weight:800;padding:3px 6px;border-radius:5px;background:#fff0ee;color:#c65350}.mobile-tag.reset{background:#fff0e5;color:#b65a35}.mobile-tag.special{background:#fff5df;color:#9a5b19}.mobile-meal{font-size:12px;line-height:1.5;color:#405448;margin-top:3px;overflow-wrap:anywhere}.mobile-meal b{display:inline-block;min-width:34px;font-size:11px;color:#52745a}.mobile-meal.empty{color:#a6afa6}.mobile-no-meal{font-size:11px;color:#a6afa6;padding:3px 0}
+.month-weekday{text-align:center;font-size:11px;color:#98a298;font-weight:800;padding:3px 0 8px}.month-weekday.sat{color:#477db7}.month-weekday.sun{color:#d66a62}
+.calendar-legend{display:flex;gap:16px;justify-content:flex-end;margin-top:13px;color:#89958d;font-size:10px}
+.calendar-legend span{display:flex;align-items:center;gap:6px}.legend-dot{width:7px;height:7px;border-radius:50%;display:inline-block}.sun-dot{background:#d66a62}.sat-dot{background:#477db7}
+.main-grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(300px,.8fr);gap:22px;align-items:start}.side-stack{display:grid;gap:18px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:var(--shadow)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:19px}
+.panel-title{font-size:17px;font-weight:800;letter-spacing:-.5px}.panel-caption{font-size:11px;color:var(--muted);margin-top:5px}
+.icon-btn{width:32px;height:32px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#607066;font-size:17px}
+.form-panel{background:#f0f4eb;border:1px solid #e0e9dc}
+.form-panel .panel-head{margin-bottom:16px}
+.selected-date{font-size:12px;color:#6f806e;background:#fff;border:1px solid #e2e9df;padding:8px 11px;border-radius:10px}
+.fields{display:grid;gap:11px}.field label{display:block;font-size:13px;font-weight:800;color:#405448;margin-bottom:7px}.field label.meal-label{display:flex;align-items:center;gap:8px;font-size:13px;color:#344b3b}.meal-label .meal-badge{display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:800;letter-spacing:-.2px}.meal-label.morning .meal-badge{background:#fff0d8;color:#a56519}.meal-label.lunch .meal-badge{background:#e7f0ff;color:#416fa8}.meal-label.dinner .meal-badge{background:#e2eee3;color:#456b54}.meal-label .meal-caption{font-size:11px;color:#89958d;font-weight:600}
+.field input,.field textarea{width:100%;border:1px solid #dfe7dc;border-radius:11px;padding:12px 13px;background:#fffefa;outline:none;font-size:13px;color:var(--ink)}.field textarea{resize:vertical;min-height:90px;max-height:90px;overflow-y:auto;line-height:1.5}.field input:focus,.field textarea:focus{border-color:#78977a;box-shadow:0 0 0 3px #78977a20}
+.field input:focus{border-color:#78977a;box-shadow:0 0 0 3px #78977a20}
+.save-btn{width:100%;border:0;border-radius:12px;background:var(--green);color:white;padding:13px;font-size:13px;font-weight:700;margin-top:15px;box-shadow:0 6px 14px #456b5425}
+.save-btn:hover{background:#365a43}.form-hint{font-size:10px;color:#879486;line-height:1.6;margin:10px 1px 0}
+.recent-list{display:grid;gap:0}.recent-item{display:grid;grid-template-columns:82px 1fr 28px;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.recent-item:last-child{border-bottom:0}.recent-date{font-size:12px;font-weight:800;color:#526257}
+.recent-text{font-size:13px;color:#405448;line-height:1.8;overflow-wrap:anywhere}
+.recent-text b{display:inline-block;min-width:35px;color:#52745a;font-size:11px;font-weight:800}
+.delete-btn{border:0;background:transparent;color:#aeb7af;font-size:15px;padding:5px}.delete-btn:hover{color:#b45c4e}
+.empty{font-size:12px;color:#a2aca3;padding:12px 0}
+.footer{display:flex;justify-content:space-between;gap:10px;color:#a0aaa1;font-size:10px;margin-top:22px;padding:0 3px}
+@media(max-width:980px){.main-grid{grid-template-columns:1fr}.month-day{min-height:104px}}
+@media(max-width:620px){
+.app{padding:18px 12px 32px}.topbar{margin-bottom:16px}.today-pill{font-size:10px;padding:8px 10px}
+.panel{padding:15px;border-radius:18px}.month-grid,.calendar-legend{display:none}.mobile-day-list{display:block}.month-panel .panel-head{align-items:center;margin-bottom:14px}.month-controls{gap:5px}.month-controls .week-label{font-size:17px;min-width:112px}.icon-btn{width:34px;height:34px}.month-day{min-height:82px!important;padding:5px 4px}
+.month-day .day-number{font-size:11px}.day-head{gap:3px;margin-bottom:5px}.day-mark{font-size:7px;padding:2px 3px}.month-entry{font-size:9px;padding:3px 4px;line-height:1.3}
+.holiday-name{display:none}
+.month-weekday{font-size:9px}.panel-head{align-items:flex-start}.footer{flex-direction:column}
+.recent-item{grid-template-columns:62px 1fr 24px;gap:7px}.recent-date{font-size:10px}.recent-text{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo">✳</div><div><div class="brand-name">TABLE NOTE</div><div class="brand-sub">OUR HOME MEAL PLANNER</div></div></div>
+  <div class="top-right"><div class="today-pill" id="todayPill"></div></div>
+</header>
+
+<div class="main-grid">
+  <main class="panel month-panel">
+    <div class="panel-head">
+      <div><div class="panel-title">월간 식단</div><div class="panel-caption">날짜를 선택하고 식단과 특별한 일정을 기록하세요.</div></div>
+      <div class="month-controls">
+        <button class="icon-btn" id="prevMonth" aria-label="이전 달">‹</button>
+        <div class="week-label" id="monthLabel"></div>
+        <button class="icon-btn" id="nextMonth" aria-label="다음 달">›</button>
+      </div>
+    </div>
+    <div class="month-grid" id="monthGrid"></div>
+    <div class="mobile-day-list" id="mobileDayList"></div>
+    <div class="calendar-legend"><span><i class="legend-dot sun-dot"></i>일요일·공휴일</span><span><i class="legend-dot sat-dot"></i>토요일</span></div>
+  </main>
+
+  <aside class="side-stack">
+    <section class="panel form-panel">
+      <div class="panel-head"><div><div class="panel-title">식단 입력</div><div class="panel-caption">선택한 날짜의 식단과 특별한 날을 기록하세요.</div></div></div>
+      <div class="selected-date" id="selectedDate"></div>
+      <div class="fields" id="fields" style="margin-top:16px"></div>
+      <button class="save-btn" id="saveBtn">기록 저장하기&nbsp; →</button>
+      <div class="form-hint">공휴일과 생비 리셋일은 달력 날짜 옆에 표시됩니다. 특별한 날이나 가족 일정을 직접 입력할 수 있어요.</div>
+    </section>
+  </aside>
+</div>
+<div class="footer"><span>TABLE NOTE · OUR HOME MEAL PLANNER</span><span>간단하게 기록하고, 편하게 확인하기</span></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id), KEY='homeMealDashboard_v1';
+const now=new Date(), pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dateOf=s=>{let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=(d,opts={month:'long',day:'numeric',weekday:'short'})=>new Intl.DateTimeFormat('ko-KR',opts).format(d);
+let records={};try{records=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+let selected=iso(now),monthOffset=0;
+$('todayPill').textContent=fmt(now,{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+
+function mealNames(key){let day=dateOf(key).getDay();return day===0||day===6?['아침','점심','저녁']:['저녁']}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+const holidayMap={
+"2026-01-01":"신정","2026-02-16":"설날 연휴","2026-02-17":"설날","2026-02-18":"설날 연휴",
+"2026-03-01":"삼일절","2026-03-02":"대체공휴일","2026-05-01":"노동절","2026-05-05":"어린이날",
+"2026-05-24":"부처님오신날","2026-05-25":"대체공휴일","2026-06-03":"지방선거일","2026-06-06":"현충일",
+"2026-07-17":"제헌절","2026-08-15":"광복절","2026-08-17":"대체공휴일",
+"2026-09-24":"추석 연휴","2026-09-25":"추석","2026-09-26":"추석 연휴",
+"2026-10-03":"개천절","2026-10-05":"대체공휴일","2026-10-09":"한글날","2026-12-25":"성탄절",
+"2027-01-01":"신정","2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴","2027-02-09":"대체공휴일",
+"2027-03-01":"삼일절","2027-05-01":"노동절","2027-05-05":"어린이날","2027-05-13":"부처님오신날",
+"2027-06-06":"현충일","2027-07-17":"제헌절","2027-08-15":"광복절","2027-08-16":"대체공휴일",
+"2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴",
+"2027-10-03":"개천절","2027-10-04":"대체공휴일","2027-10-09":"한글날","2027-10-11":"대체공휴일",
+"2027-12-25":"성탄절"
+};
+function holidayName(key){
+ if(holidayMap[key]) return holidayMap[key];
+ const [,m,d]=key.split('-').map(Number);
+ const fixed={'01-01':'신정','03-01':'삼일절','05-01':'노동절','05-05':'어린이날','06-06':'현충일','07-17':'제헌절','08-15':'광복절','10-03':'개천절','10-09':'한글날','12-25':'성탄절'};
+ return fixed[`${pad(m)}-${pad(d)}`]||'';
+}
+
+// 매월 10일이 토·일요일이면 직전 금요일, 평일이면 10일에 표시
+function resetDate(year,monthIndex){
+ const tenth=new Date(year,monthIndex,10);
+ const dow=tenth.getDay();
+ if(dow===6)tenth.setDate(9);
+ else if(dow===0)tenth.setDate(8);
+ return iso(tenth);
+}
+
+function renderFields(){
+ let d=dateOf(selected);$('selectedDate').textContent=fmt(d,{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+ let saved=records[selected]||{};
+ const isWeekend=d.getDay()===0||d.getDay()===6;
+ const special=saved._special||'';
+ $('fields').innerHTML=`<div class="field"><label for="specialField">특별한 날 / 일정</label><input id="specialField" maxlength="40" placeholder="예: 가족 생일, 여행, 병원 예약" value="${safe(special)}"></div>`+mealNames(selected).map(m=>{const cls=m==='아침'?'morning':m==='점심'?'lunch':'dinner';return `<div class="field"><label class="meal-label ${cls}" for="field_${m}"><span class="meal-badge">${m}</span><span class="meal-caption">식단을 입력하세요</span></label><textarea id="field_${m}" rows="3" maxlength="200" placeholder="예: ${m==='저녁'?'된장찌개, 생선구이':'간단한 메뉴를 입력하세요'}">${safe(saved[m]||'')}</textarea></div>`}).join('');
+}
+function renderRecent(){
+ let arr=Object.entries(records).filter(([k,v])=>Object.values(v||{}).some(x=>String(x||'').trim())).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,5);
+ $('recentList').innerHTML=arr.length?arr.map(([k,r])=>`<div class="recent-item"><div class="recent-date">${fmt(dateOf(k),{month:'numeric',day:'numeric',weekday:'short'})}</div><div class="recent-text">${r._special?`<div><b style="color:#b66b28">일정</b>${safe(r._special)}</div>`:''}${Object.entries(r).filter(([m,v])=>m!=='_special'&&v).map(([m,v])=>`<div><b>${m}</b>${safe(v)}</div>`).join('')}</div><button class="delete-btn" data-date="${k}" title="삭제">×</button></div>`).join(''):'<div class="empty">아직 저장된 식단이 없어요.</div>';
+ document.querySelectorAll('.delete-btn').forEach(b=>b.onclick=()=>{if(confirm('이 날짜의 식단 기록을 삭제할까요?')){delete records[b.dataset.date];persist();renderAll()}});
+}
+function renderMonth(){
+ let first=new Date(now.getFullYear(),now.getMonth()+monthOffset,1);
+ let year=first.getFullYear(),month=first.getMonth();
+ $('monthLabel').textContent=`${year}년 ${month+1}월`;
+ let offset=(first.getDay()+6)%7,days=new Date(year,month+1,0).getDate(),cells=[];
+ ['월','화','수','목','금','토','일'].forEach((w,i)=>cells.push(`<div class="month-weekday ${i===5?'sat':i===6?'sun':''}">${w}</div>`));
+ for(let i=0;i<offset;i++)cells.push('<div class="month-day blank"></div>');
+ const resetKey=resetDate(year,month);
+ for(let n=1;n<=days;n++){
+  let d=new Date(year,month,n),key=iso(d),r=records[key]||{},dow=d.getDay(),holiday=holidayName(key);
+  let isWeekend=dow===0||dow===6;
+  let hasWeekendMeal=isWeekend&&['아침','점심','저녁'].some(k=>String(r[k]||'').trim());
+  let entries=isWeekend
+   ? (hasWeekendMeal?['아침','점심','저녁'].map(k=>{let value=String(r[k]||'').trim();return `<div class="month-entry ${value?'':'meal-empty'}"><b>${safe(k)}</b>${value?safe(value):'&nbsp;'}</div>`}).join(''):'')
+   : Object.entries(r).filter(([k,v])=>k!=='_special'&&String(v||'').trim()).map(([k,v])=>`<div class="month-entry">${safe(v)}</div>`).join('');
+  let marks='';
+  if(holiday)marks+=`<span class="day-mark holiday-mark">${safe(holiday)}</span>`;
+  if(key===resetKey)marks+=`<span class="day-mark reset-mark">생비 리셋</span>`;
+  if(r._special)marks+=`<span class="day-mark special-mark">${safe(r._special)}</span>`;
+  cells.push(`<div class="month-day ${dow===6?'sat':''} ${dow===0?'sun':''} ${holiday?'holiday':''} ${key===iso(now)?'is-today':''} ${key===selected?'is-selected':''}" data-date="${key}"><div class="day-head"><div class="day-number">${n}</div>${marks}</div>${entries}</div>`);
+ }
+ $('monthGrid').innerHTML=cells.join('');
+ document.querySelectorAll('.month-day[data-date]').forEach(el=>el.onclick=()=>{selected=el.dataset.date;renderAll()});
+}
+function renderMobileList(){
+ const first=new Date(now.getFullYear(),now.getMonth()+monthOffset,1);
+ const year=first.getFullYear(),month=first.getMonth(),days=new Date(year,month+1,0).getDate(),resetKey=resetDate(year,month);
+ let html='';
+ for(let n=1;n<=days;n++){
+  const d=new Date(year,month,n),key=iso(d),r=records[key]||{},dow=d.getDay(),holiday=holidayName(key),weekend=dow===0||dow===6;
+  const hasWeekendMeal=weekend&&['아침','점심','저녁'].some(k=>String(r[k]||'').trim());
+  let meals='';
+  if(weekend){
+   if(hasWeekendMeal) meals=['아침','점심','저녁'].map(k=>`<div class="mobile-meal ${String(r[k]||'').trim()?'':'empty'}"><b>${k}</b>${safe(String(r[k]||'').trim())||'미입력'}</div>`).join('');
+   else meals='<div class="mobile-no-meal">식단 미등록</div>';
+  }else meals=`<div class="mobile-meal ${String(r['저녁']||'').trim()?'':'empty'}"><b>저녁</b>${safe(String(r['저녁']||'').trim())||'미입력'}</div>`;
+  let tags='';
+  if(holiday)tags+=`<span class="mobile-tag">${safe(holiday)}</span>`;
+  if(key===resetKey)tags+='<span class="mobile-tag reset">생비 리셋</span>';
+  if(r._special)tags+=`<span class="mobile-tag special">${safe(r._special)}</span>`;
+  html+=`<div class="mobile-day-card ${key===selected?'is-selected':''}" data-mobile-date="${key}"><div class="mobile-date ${dow===6?'sat':''} ${dow===0||holiday?'sun':''}"><strong>${n}일</strong><span>${['일','월','화','수','목','금','토'][dow]}</span></div><div class="mobile-day-content">${tags?`<div class="mobile-day-tags">${tags}</div>`:''}${meals}</div></div>`;
+ }
+ $('mobileDayList').innerHTML=html;
+ document.querySelectorAll('.mobile-day-card').forEach(el=>el.onclick=()=>{selected=el.dataset.mobileDate;renderAll();$('selectedDate').scrollIntoView({behavior:'smooth',block:'start'})});
+}
+function persist(){localStorage.setItem(KEY,JSON.stringify(records))}
+function save(){
+ let data={...(records[selected]||{})};
+ data._special=$('specialField').value.trim();
+ mealNames(selected).forEach(m=>data[m]=$('field_'+m).value.trim());
+ if(!Object.values(data).some(Boolean)){delete records[selected];persist();renderAll();return}
+ records[selected]=data;persist();renderAll();
+}
+function renderAll(){renderFields();renderMonth();renderMobileList()}
+$('saveBtn').onclick=save;
+$('prevMonth').onclick=()=>{monthOffset--;renderAll()};
+$('nextMonth').onclick=()=>{monthOffset++;renderAll()};
+renderAll();
+</script>
+</body>
+</html>
