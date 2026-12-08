@@ -467,7 +467,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 
 .past-weeks-control{display:flex;justify-content:center;margin:0 0 10px}
 .past-weeks-control button{border:1px solid var(--line);background:#f7f9f6;color:#607565;border-radius:20px;padding:7px 15px;font-size:12px;font-weight:700;cursor:pointer}
-.month-grid.hide-past-weeks>.past-week{visibility:hidden;pointer-events:none}
+.month-grid.hide-past-weeks>.past-week{display:none !important}
 </style>
 </head>
 <body>
@@ -593,7 +593,7 @@ function renderMonth(){
  $('monthGrid').classList.toggle('hide-past-weeks',isCurrentMonth&&!showPastWeeks);
  let offset=(first.getDay()+6)%7,days=new Date(year,month+1,0).getDate(),cells=[];
  ['월','화','수','목','금','토','일'].forEach((w,i)=>cells.push(`<div class="month-weekday ${i===5?'sat':i===6?'sun':''}">${w}</div>`));
- for(let i=0;i<offset;i++)cells.push('<div class="month-day blank"></div>');
+ for(let i=0;i<offset;i++)cells.push(`<div class="month-day blank ${isCurrentMonth&&currentWeek>0?'past-week':''}"></div>`);
  const resetKey=resetDate(year,month);
  for(let n=1;n<=days;n++){
   let d=new Date(year,month,n),key=iso(d),r=records[key]||{},dow=d.getDay(),holiday=holidayName(key);
