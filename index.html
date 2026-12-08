@@ -600,12 +600,14 @@ function renderMonth(){
  const isCurrentMonth=monthOffset===0;
  const currentWeek=isCurrentMonth?Math.floor((((first.getDay()+6)%7)+now.getDate()-1)/7):0;
  const isMobileCalendar=window.matchMedia('(max-width: 620px)').matches;
- $('pastWeeksControl').style.display=isMobileCalendar&&isCurrentMonth&&currentWeek>0?'flex':'none';
- $('togglePastWeeks').textContent=showPastWeeks?'지난 주 숨기기':'지난 주 보기';
- $('monthGrid').classList.toggle('hide-past-weeks',isMobileCalendar&&isCurrentMonth&&!showPastWeeks);
+ // 현재 주와 바로 직전 주는 항상 표시합니다. 그보다 이전 주만 접습니다.
+ const firstVisibleWeek=Math.max(0,currentWeek-1);
+ $('pastWeeksControl').style.display=isMobileCalendar&&isCurrentMonth&&firstVisibleWeek>0?'flex':'none';
+ $('togglePastWeeks').textContent=showPastWeeks?'이전 주 숨기기':'이전 주 더 보기';
+ $('monthGrid').classList.toggle('hide-past-weeks',isCurrentMonth&&!showPastWeeks);
  let offset=(first.getDay()+6)%7,days=new Date(year,month+1,0).getDate(),cells=[];
  ['월','화','수','목','금','토','일'].forEach((w,i)=>cells.push(`<div class="month-weekday ${i===5?'sat':i===6?'sun':''}">${w}</div>`));
- for(let i=0;i<offset;i++)cells.push(`<div class="month-day blank ${isCurrentMonth&&currentWeek>0?'past-week':''}"></div>`);
+ for(let i=0;i<offset;i++)cells.push(`<div class="month-day blank ${isCurrentMonth&&0<firstVisibleWeek?'past-week':''}"></div>`);
  const resetKey=resetDate(year,month);
  for(let n=1;n<=days;n++){
   let d=new Date(year,month,n),key=iso(d),r=records[key]||{},dow=d.getDay(),holiday=holidayName(key);
@@ -623,7 +625,7 @@ function renderMonth(){
   if(key===resetKey)marks+=`<span class="day-mark reset-mark">생비 리셋</span>`;
   if(r._special)marks+=`<span class="day-mark special-mark">${safe(r._special)}</span>`;
   const weekIndex=Math.floor((offset+n-1)/7);
-  cells.push(`<div class="month-day ${isCurrentMonth&&weekIndex<currentWeek?'past-week':''} ${dow===6?'sat':''} ${dow===0?'sun':''} ${holiday?'holiday':''} ${key===iso(now)?'is-today':''} ${key===selected?'is-selected':''}" data-date="${key}"><div class="day-head"><div class="day-number">${n}</div>${marks}</div>${entries}</div>`);
+  cells.push(`<div class="month-day ${isCurrentMonth&&weekIndex<firstVisibleWeek?'past-week':''} ${dow===6?'sat':''} ${dow===0?'sun':''} ${holiday?'holiday':''} ${key===iso(now)?'is-today':''} ${key===selected?'is-selected':''}" data-date="${key}"><div class="day-head"><div class="day-number">${n}</div>${marks}</div>${entries}</div>`);
  }
  $('monthGrid').innerHTML=cells.join('');
  document.querySelectorAll('.month-day[data-date]').forEach(el=>el.onclick=()=>{selected=el.dataset.date;setMobileView('form',true);renderAll()});
