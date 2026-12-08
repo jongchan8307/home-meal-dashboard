@@ -44,7 +44,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .form-panel .panel-head{margin-bottom:16px}
 .selected-date{font-size:12px;color:#6f806e;background:#fff;border:1px solid #e2e9df;padding:8px 11px;border-radius:10px}
 .fields{display:grid;gap:11px}.field label{display:block;font-size:13px;font-weight:800;color:#405448;margin-bottom:7px}.field label.meal-label{display:flex;align-items:center;gap:8px;font-size:13px;color:#344b3b}.meal-label .meal-badge{display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:800;letter-spacing:-.2px}.meal-label.morning .meal-badge{background:#fff0d8;color:#a56519}.meal-label.lunch .meal-badge{background:#e7f0ff;color:#416fa8}.meal-label.dinner .meal-badge{background:#e2eee3;color:#456b54}.meal-label .meal-caption{font-size:11px;color:#89958d;font-weight:600}
-.field input,.field textarea{width:100%;border:1px solid #dfe7dc;border-radius:11px;padding:12px 13px;background:#fffefa;outline:none;font-size:13px;color:var(--ink)}.field textarea{resize:vertical;min-height:90px;max-height:90px;overflow-y:auto;line-height:1.5}.field input:focus,.field textarea:focus{border-color:#78977a;box-shadow:0 0 0 3px #78977a20}
+.field input,.field textarea{width:100%;border:1px solid #dfe7dc;border-radius:11px;padding:12px 13px;background:#fffefa;outline:none;font-size:13px;color:var(--ink)}.field textarea{resize:vertical;min-height:90px;max-height:none;height:auto;overflow-y:hidden;line-height:1.5}.field input:focus,.field textarea:focus{border-color:#78977a;box-shadow:0 0 0 3px #78977a20}
 .field input:focus{border-color:#78977a;box-shadow:0 0 0 3px #78977a20}
 .save-btn{width:100%;border:0;border-radius:12px;background:var(--green);color:white;padding:13px;font-size:13px;font-weight:700;margin-top:15px;box-shadow:0 6px 14px #456b5425}
 .save-btn:hover{background:#365a43}.form-hint{font-size:10px;color:#879486;line-height:1.6;margin:10px 1px 0}
@@ -130,7 +130,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}
   .field label{font-size:12px;margin-bottom:5px}
   .meal-label .meal-caption{font-size:10px}
   .field input,.field textarea{font-size:16px;padding:10px 11px;border-radius:10px}
-  .field textarea{min-height:58px;max-height:78px}
+  .field textarea{min-height:58px;max-height:none;height:auto;overflow-y:hidden}
   .save-btn{min-height:44px;padding:11px;font-size:13px;margin-top:10px}
   .form-hint{font-size:9px;margin-top:7px}
   .footer{flex-direction:column;gap:3px;margin-top:12px;font-size:9px}
@@ -381,6 +381,65 @@ button,input,textarea{font:inherit}button{cursor:pointer}
   body.mobile-calendar .month-day .month-entry{font-size:6.5px}
   body.mobile-calendar .month-day .month-entry .meal-short{font-size:5.5px;min-width:6px}
 }
+
+/* Full menu text in the compact mobile calendar; weekday dinner has no short label. */
+@media(max-width:620px){
+  body.mobile-calendar .month-day{
+    height:auto !important;
+    min-height:67px !important;
+    max-height:none !important;
+    overflow:visible !important;
+    text-align:left;
+  }
+  body.mobile-calendar .month-day.blank{
+    height:auto !important;
+    min-height:67px !important;
+  }
+  body.mobile-calendar .month-day .month-entry{
+    display:block !important;
+    height:auto !important;
+    min-height:0;
+    max-height:none;
+    margin:2px 0 0;
+    padding:2px 3px;
+    border:0;
+    border-radius:3px;
+    overflow:visible !important;
+    white-space:normal !important;
+    text-overflow:clip !important;
+    font-size:7.5px;
+    line-height:1.3;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+  body.mobile-calendar .month-day .month-entry .meal-full{display:none !important}
+  body.mobile-calendar .month-day .month-entry .meal-short{
+    display:inline-block;
+    vertical-align:top;
+    margin:0 2px 0 0;
+    padding:0;
+    background:transparent;
+    font-size:6px;
+    line-height:1.3;
+  }
+  body.mobile-calendar .month-day .month-entry.weekday-entry .meal-short{display:none !important}
+  body.mobile-calendar .month-day .month-entry span{
+    display:inline !important;
+    width:auto;
+    max-width:100%;
+    overflow:visible !important;
+    white-space:normal !important;
+    text-overflow:clip !important;
+    vertical-align:top;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+  body.mobile-calendar .month-day .month-entry.meal-empty{display:none !important}
+}
+@media(max-width:360px){
+  body.mobile-calendar .month-day .month-entry{font-size:7px}
+}
+
 </style>
 </head>
 <body>
@@ -475,8 +534,20 @@ function renderFields(){
  let saved=records[selected]||{};
  const isWeekend=d.getDay()===0||d.getDay()===6;
  const special=saved._special||'';
- $('fields').innerHTML=`<div class="field"><label for="specialField">특별한 날 / 일정</label><input id="specialField" maxlength="40" placeholder="예: 가족 생일, 여행, 병원 예약" value="${safe(special)}"></div>`+mealNames(selected).map(m=>{const cls=m==='아침'?'morning':m==='점심'?'lunch':'dinner';return `<div class="field"><label class="meal-label ${cls}" for="field_${m}"><span class="meal-badge">${m}</span><span class="meal-caption">식단을 입력하세요</span></label><textarea id="field_${m}" rows="3" maxlength="200" placeholder="예: ${m==='저녁'?'된장찌개, 생선구이':'간단한 메뉴를 입력하세요'}">${safe(saved[m]||'')}</textarea></div>`}).join('');
+ $('fields').innerHTML=`<div class="field"><label for="specialField">특별한 날 / 일정</label><input id="specialField" maxlength="40" placeholder="예: 가족 생일, 여행, 병원 예약" value="${safe(special)}"></div>`+mealNames(selected).map(m=>{const cls=m==='아침'?'morning':m==='점심'?'lunch':'dinner';return `<div class="field"><label class="meal-label ${cls}" for="field_${m}"><span class="meal-badge">${m}</span><span class="meal-caption">식단을 입력하세요</span></label><textarea id="field_${m}" rows="3" maxlength="200" placeholder="예: ${m==='저녁'?'된장찌개, 생선구이':'간단한 메뉴를 입력하세요'}">${safe(saved[m]||'')}</textarea></div>`}).join(''); requestAnimationFrame(resizeAllTextareas);
 }
+function resizeTextarea(el){
+ if(!el)return;
+ el.style.height='auto';
+ el.style.height=el.scrollHeight+'px';
+}
+function resizeAllTextareas(){
+ document.querySelectorAll('#fields textarea').forEach(resizeTextarea);
+}
+$('fields').addEventListener('input',event=>{
+ if(event.target instanceof HTMLTextAreaElement)resizeTextarea(event.target);
+});
+
 function renderRecent(){
  let arr=Object.entries(records).filter(([k,v])=>Object.values(v||{}).some(x=>String(x||'').trim())).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,5);
  $('recentList').innerHTML=arr.length?arr.map(([k,r])=>`<div class="recent-item"><div class="recent-date">${fmt(dateOf(k),{month:'numeric',day:'numeric',weekday:'short'})}</div><div class="recent-text">${r._special?`<div><b style="color:#b66b28">일정</b>${safe(r._special)}</div>`:''}${Object.entries(r).filter(([m,v])=>m!=='_special'&&v).map(([m,v])=>`<div><b>${m}</b>${safe(v)}</div>`).join('')}</div><button class="delete-btn" data-date="${k}" title="삭제">×</button></div>`).join(''):'<div class="empty">아직 저장된 식단이 없어요.</div>';
@@ -500,7 +571,7 @@ function renderMonth(){
   };
   let entries=isWeekend
    ? (hasWeekendMeal?['아침','점심','저녁'].map((k,i)=>makeMealEntry(k,['아','점','저'][i])).join(''):'')
-   : Object.entries(r).filter(([k,v])=>k!=='_special'&&String(v||'').trim()).map(([k,v])=>`<div class="month-entry dinner-entry"><b class="meal-full">${safe(k)}</b><b class="meal-short">저</b><span>${safe(v)}</span></div>`).join('');
+   : Object.entries(r).filter(([k,v])=>k!=='_special'&&String(v||'').trim()).map(([k,v])=>`<div class="month-entry dinner-entry weekday-entry"><b class="meal-full">${safe(k)}</b><b class="meal-short">저</b><span>${safe(v)}</span></div>`).join('');
   let marks='';
   if(holiday)marks+=`<span class="day-mark holiday-mark">${safe(holiday)}</span>`;
   if(key===resetKey)marks+=`<span class="day-mark reset-mark">생비 리셋</span>`;
@@ -572,7 +643,7 @@ $('navCalendar').onclick=()=>{if(mobileView==='form')history.back();else setMobi
 $('navInput').onclick=()=>{if(mobileView!=='form'){setMobileView('form',true);renderAll()}};
 window.addEventListener('popstate',event=>{
   const view=event.state?.mealView||'calendar';setMobileView(view,false);
-  if(view==='form')renderFields();
+  if(view==='form'){renderFields();requestAnimationFrame(resizeAllTextareas);}
 });
 
 // Render the calendar immediately. Cloud code is loaded afterwards and cannot block the page.
