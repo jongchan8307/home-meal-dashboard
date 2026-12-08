@@ -324,20 +324,6 @@ button,input,textarea{font:inherit}button{cursor:pointer}
   }
   body.mobile-calendar .month-day .day-number{font-size:10px;line-height:1.2}
   body.mobile-calendar .month-day .day-mark{display:none !important}
-  /* 모바일 달력에서도 사용자가 입력한 특별한 날은 날짜 아래에 표시 */
-  body.mobile-calendar .month-day .day-mark.special-mark{
-    display:inline-block !important;
-    max-width:100%;
-    padding:1px 2px;
-    margin-top:1px;
-    border-radius:3px;
-    font-size:6px;
-    line-height:1.25;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    vertical-align:top;
-  }
   body.mobile-calendar .month-day:has(.month-entry)::after{display:none;content:none}
   body.mobile-calendar .month-day .month-entry{
     display:block !important;
@@ -616,11 +602,11 @@ function renderMonth(){
  const isCurrentMonth=monthOffset===0;
  const currentWeek=isCurrentMonth?Math.floor((((first.getDay()+6)%7)+now.getDate()-1)/7):0;
  const isMobileCalendar=window.matchMedia('(max-width: 620px)').matches;
- // 현재 주와 바로 직전 주는 항상 표시합니다. 그보다 이전 주만 접습니다.
- const firstVisibleWeek=Math.max(0,currentWeek-1);
+ // 모바일에서는 현재 주 이전의 모든 주를 기본으로 숨기고, 버튼으로 펼칠 수 있습니다.
+ const firstVisibleWeek=currentWeek;
  $('pastWeeksControl').style.display=isMobileCalendar&&isCurrentMonth&&firstVisibleWeek>0?'flex':'none';
- $('togglePastWeeks').textContent=showPastWeeks?'이전 주 숨기기':'이전 주 더 보기';
- $('monthGrid').classList.toggle('hide-past-weeks',isCurrentMonth&&!showPastWeeks);
+ $('togglePastWeeks').textContent=showPastWeeks?'지난 주 숨기기':'지난 주 보기';
+ $('monthGrid').classList.toggle('hide-past-weeks',isMobileCalendar&&isCurrentMonth&&!showPastWeeks);
  let offset=(first.getDay()+6)%7,days=new Date(year,month+1,0).getDate(),cells=[];
  ['월','화','수','목','금','토','일'].forEach((w,i)=>cells.push(`<div class="month-weekday ${i===5?'sat':i===6?'sun':''}">${w}</div>`));
  for(let i=0;i<offset;i++)cells.push(`<div class="month-day blank ${isCurrentMonth&&0<firstVisibleWeek?'past-week':''}"></div>`);
