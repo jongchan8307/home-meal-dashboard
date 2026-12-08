@@ -468,6 +468,8 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .past-weeks-control{display:flex;justify-content:center;margin:0 0 10px}
 .past-weeks-control button{border:1px solid var(--line);background:#f7f9f6;color:#607565;border-radius:20px;padding:7px 15px;font-size:12px;font-weight:700;cursor:pointer}
 .month-grid.hide-past-weeks>.past-week{display:none !important}
+.month-day.adjacent-month{opacity:.58;background:transparent}
+.month-day.adjacent-month .day-number{color:#929d94}
 
 /* Menu entries: remove colored menu backgrounds for a clean calendar. */
 .month-entry,.month-entry.meal-empty,.month-entry b{background:transparent !important;border-color:transparent !important}
@@ -626,6 +628,25 @@ function renderMonth(){
   if(r._special)marks+=`<span class="day-mark special-mark">${safe(r._special)}</span>`;
   const weekIndex=Math.floor((offset+n-1)/7);
   cells.push(`<div class="month-day ${isCurrentMonth&&weekIndex<firstVisibleWeek?'past-week':''} ${dow===6?'sat':''} ${dow===0?'sun':''} ${holiday?'holiday':''} ${key===iso(now)?'is-today':''} ${key===selected?'is-selected':''}" data-date="${key}"><div class="day-head"><div class="day-number">${n}</div>${marks}</div>${entries}</div>`);
+ }
+ // 마지막 주는 다음 달 날짜가 일요일까지 이어지도록 표시합니다.
+ // 예: 2026년 12월 달력의 마지막 줄에 2027년 1월 1~3일 표시
+ const trailing=(7-((offset+days)%7))%7;
+ for(let i=1;i<=trailing;i++){
+  const d=new Date(year,month,days+i),key=iso(d),r=records[key]||{},dow=d.getDay(),holiday=holidayName(key);
+  const isWeekend=dow===0||dow===6;
+  const hasWeekendMeal=isWeekend&&['아침','점심','저녁'].some(k=>String(r[k]||'').trim());
+  const makeAdjacentMealEntry=(name,shortName)=>{
+   const value=String(r[name]||'').trim();
+   return `<div class="month-entry ${shortName}-entry ${value?'':'meal-empty'}"><b class="meal-full">${safe(name)}</b><b class="meal-short">${shortName}</b><span>${value?safe(value):'·'}</span></div>`;
+  };
+  let entries=isWeekend
+   ? (hasWeekendMeal?['아침','점심','저녁'].map((k,j)=>makeAdjacentMealEntry(k,['아','점','저'][j])).join(''):'')
+   : Object.entries(r).filter(([k,v])=>k!=='_special'&&String(v||'').trim()).map(([k,v])=>`<div class="month-entry dinner-entry weekday-entry"><span>${safe(v)}</span></div>`).join('');
+  let marks='';
+  if(holiday)marks+=`<span class="day-mark holiday-mark">${safe(holiday)}</span>`;
+  if(r._special)marks+=`<span class="day-mark special-mark">${safe(r._special)}</span>`;
+  cells.push(`<div class="month-day adjacent-month ${dow===6?'sat':''} ${dow===0?'sun':''} ${holiday?'holiday':''} ${key===selected?'is-selected':''}" data-date="${key}"><div class="day-head"><div class="day-number">${d.getDate()}</div>${marks}</div>${entries}</div>`);
  }
  $('monthGrid').innerHTML=cells.join('');
  document.querySelectorAll('.month-day[data-date]').forEach(el=>el.onclick=()=>{selected=el.dataset.date;setMobileView('form',true);renderAll()});
