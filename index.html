@@ -324,6 +324,20 @@ button,input,textarea{font:inherit}button{cursor:pointer}
   }
   body.mobile-calendar .month-day .day-number{font-size:10px;line-height:1.2}
   body.mobile-calendar .month-day .day-mark{display:none !important}
+  /* 모바일 달력에서도 사용자가 입력한 특별한 날은 날짜 아래에 표시 */
+  body.mobile-calendar .month-day .day-mark.special-mark{
+    display:inline-block !important;
+    max-width:100%;
+    padding:1px 2px;
+    margin-top:1px;
+    border-radius:3px;
+    font-size:6px;
+    line-height:1.25;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    vertical-align:top;
+  }
   body.mobile-calendar .month-day:has(.month-entry)::after{display:none;content:none}
   body.mobile-calendar .month-day .month-entry{
     display:block !important;
