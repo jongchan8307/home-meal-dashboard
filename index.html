@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Table Note | 우리집 식단</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
 :root{--bg:#f7f7f2;--paper:#fffefa;--ink:#26352e;--muted:#89958d;--line:#e9ede6;--green:#456b54;--green2:#dce9dd;--lime:#edf2df;--shadow:0 12px 35px rgba(44,65,48,.06)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans','Noto Sans KR',sans-serif}
@@ -138,13 +137,14 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 }
 
 
-.sync-status{font-size:10px;color:#718174;margin:8px 2px 0;min-height:15px}
+.sync-status{font-size:10px;color:#718174;line-height:1.45;min-height:15px;margin:10px 2px 0}
 .mobile-back{display:none;border:1px solid #dfe7dc;background:#fffefa;color:#456b54;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;white-space:nowrap}
 .mobile-bottom-nav{display:none}
 @media(max-width:620px){
   body.mobile-calendar .month-panel{display:block}
   body.mobile-calendar .side-stack{display:none}
   body.mobile-form .month-panel{display:none}
+  body.mobile-form .side-stack{display:grid;width:100%}
   .mobile-back{display:inline-flex;align-items:center;gap:4px}
   .mobile-bottom-nav{position:fixed;z-index:50;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:7px;background:rgba(255,254,250,.96);border:1px solid #e3e9df;border-radius:16px;box-shadow:0 8px 28px rgba(44,65,48,.14);backdrop-filter:blur(12px)}
   .mobile-bottom-nav button{border:0;border-radius:11px;background:transparent;color:#718174;min-height:42px;font-size:13px;font-weight:700}
@@ -154,7 +154,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 
 </style>
 </head>
-<body class="mobile-calendar">
+<body>
 <div class="app">
 <header class="topbar">
   <div class="brand"><div class="logo">✳</div><div><div class="brand-name">TABLE NOTE</div><div class="brand-sub">OUR HOME MEAL PLANNER</div></div></div>
@@ -181,11 +181,12 @@ button,input,textarea{font:inherit}button{cursor:pointer}
       <div class="panel-head"><div><div class="panel-title">식단 입력</div><div class="panel-caption">선택한 날짜의 식단과 특별한 날을 기록하세요.</div></div><button class="mobile-back" id="backToCalendar" type="button">‹ 달력</button></div>
       <div class="selected-date" id="selectedDate"></div>
       <div class="fields" id="fields" style="margin-top:16px"></div>
-      <button class="save-btn" id="saveBtn">기록 저장하기&nbsp; →</button><div class="sync-status" id="syncStatus" aria-live="polite">데이터 연결 준비 중…</div>
+      <button class="save-btn" id="saveBtn">기록 저장하기&nbsp; →</button>
       <div class="form-hint">공휴일과 생비 리셋일은 달력 날짜 옆에 표시됩니다. 특별한 날이나 가족 일정을 직접 입력할 수 있어요.</div>
     </section>
   </aside>
 </div>
+<div class="sync-status" id="syncStatus" role="status" aria-live="polite">이 기기에 기록을 안전하게 표시하는 중…</div>
 <div class="footer"><span>TABLE NOTE · OUR HOME MEAL PLANNER</span><span>간단하게 기록하고, 편하게 확인하기</span></div>
 </div>
 <nav class="mobile-bottom-nav" aria-label="화면 이동">
@@ -197,30 +198,15 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 const $=id=>document.getElementById(id), KEY='homeMealDashboard_v1';
 const SUPABASE_URL='https://btrrcblfyjkrdebecqef.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_f8h7plu9ZUIRt_pU5OC1Lg_0QjcoEIi';
-let supabase=null;
-function getSupabase(){
-  if(!supabase && window.supabase && typeof window.supabase.createClient==='function'){
-    supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-  }
-  return supabase;
-}
 const TABLE='meal_records';
+let supabaseClient=null, syncChannel=null, mobileView='calendar';
 const now=new Date(), pad=n=>String(n).padStart(2,'0');
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const dateOf=s=>{let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const fmt=(d,opts={month:'long',day:'numeric',weekday:'short'})=>new Intl.DateTimeFormat('ko-KR',opts).format(d);
 let records={};try{records=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-let selected=iso(now),monthOffset=0,mobileView='calendar',syncChannel=null;
+let selected=iso(now),monthOffset=0;
 $('todayPill').textContent=fmt(now,{year:'numeric',month:'long',day:'numeric',weekday:'long'});
-function setSyncStatus(message,isError=false){const el=$('syncStatus');if(el){el.textContent=message;el.style.color=isError?'#b45c4e':'#718174'}}
-function setMobileView(view,pushHistory=false){
-  mobileView=view;
-  document.body.classList.toggle('mobile-calendar',view==='calendar');
-  document.body.classList.toggle('mobile-form',view==='form');
-  $('navCalendar')?.classList.toggle('active',view==='calendar');
-  $('navInput')?.classList.toggle('active',view==='form');
-  if(pushHistory)history.pushState({mealView:view},'',view==='form'?'#input':'#calendar');
-}
 
 function mealNames(key){let day=dateOf(key).getDay();return day===0||day===6?['아침','점심','저녁']:['저녁']}
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -312,104 +298,51 @@ function renderMobileList(){
  $('mobileDayList').innerHTML=html;
  document.querySelectorAll('.mobile-day-card').forEach(el=>el.onclick=()=>{selected=el.dataset.mobileDate;setMobileView('form',true);renderAll();$('selectedDate').scrollIntoView({behavior:'smooth',block:'start'})});
 }
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(records))}catch(e){console.warn('local cache failed',e)}}
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(records));return true}
+  catch(e){console.error('localStorage save failed',e);setSyncStatus('이 기기에 저장하지 못했습니다. 브라우저 저장공간을 확인해 주세요.',true);return false}
+}
+function setSyncStatus(message,isError=false){
+  const el=$('syncStatus');if(!el)return;
+  el.textContent=message;el.style.color=isError?'#b45c4e':'#718174';
+}
+function setMobileView(view,pushHistory=false){
+  mobileView=view;
+  document.body.classList.toggle('mobile-calendar',view==='calendar');
+  document.body.classList.toggle('mobile-form',view==='form');
+  $('navCalendar')?.classList.toggle('active',view==='calendar');
+  $('navInput')?.classList.toggle('active',view==='form');
+  if(pushHistory){
+    const hash=view==='form'?'#input':'#calendar';
+    history.pushState({mealView:view},'',location.pathname+location.search+hash);
+  }
+}
+function hasAnyValue(data){return Object.values(data||{}).some(v=>String(v??'').trim()!=='')}
 async function save(){
- let data={...(records[selected]||{})};
- data._special=$('specialField').value.trim();
- mealNames(selected).forEach(m=>data[m]=$('field_'+m).value.trim());
- const hasValue=Object.values(data).some(v=>String(v||'').trim());
- if(!hasValue){
-   delete records[selected];persist();renderAll();
-   const client=getSupabase();
-   if(!client){setSyncStatus('이 기기에 저장했어요. 온라인 연결은 아직 되지 않았습니다.',true);return;}
-   const {error}=await client.from(TABLE).delete().eq('meal_date',selected);
-   if(error)setSyncStatus('온라인 삭제 실패: '+error.message,true);
-   else setSyncStatus('삭제 내용이 모든 기기에 반영됐어요.');
-   return;
- }
- records[selected]=data;persist();renderAll();
- const client=getSupabase();
- if(!client){setSyncStatus('이 기기에 저장했어요. 온라인 연결은 아직 되지 않았습니다.',true);return;}
- setSyncStatus('저장 중…');
- const {error}=await client.from(TABLE).upsert({meal_date:selected,data,updated_at:new Date().toISOString()},{onConflict:'meal_date'});
- if(error)setSyncStatus('온라인 저장 실패: '+error.message,true);
- else setSyncStatus('저장 완료 · 다른 기기에도 자동 반영됩니다.');
+  let data={...(records[selected]||{})};
+  data._special=$('specialField').value.trim();
+  mealNames(selected).forEach(m=>data[m]=$('field_'+m).value.trim());
+  const client=supabaseClient;
+  if(!hasAnyValue(data)){
+    delete records[selected];persist();renderAll();
+    if(client){
+      const {error}=await client.from(TABLE).delete().eq('meal_date',selected);
+      if(error)setSyncStatus('기기에는 반영했지만 온라인 삭제는 실패했습니다: '+error.message,true);
+      else setSyncStatus('삭제 완료 · 다른 기기에도 반영됩니다.');
+    } else setSyncStatus('삭제 내용을 이 기기에 저장했습니다. 온라인 동기화는 연결되지 않았습니다.',true);
+    return;
+  }
+  records[selected]=data;persist();renderAll();
+  if(!client){setSyncStatus('이 기기에 저장했습니다. 온라인 동기화는 연결되지 않았습니다.',true);return;}
+  setSyncStatus('저장 중…');
+  const {error}=await client.from(TABLE).upsert({meal_date:selected,data,updated_at:new Date().toISOString()},{onConflict:'meal_date'});
+  if(error)setSyncStatus('이 기기에는 저장했지만 온라인 저장은 실패했습니다: '+error.message,true);
+  else setSyncStatus('저장 완료 · PC와 모바일에 반영됩니다.');
 }
 function renderAll(){renderFields();renderMonth();renderMobileList()}
 $('saveBtn').onclick=save;
 $('prevMonth').onclick=()=>{monthOffset--;renderAll()};
 $('nextMonth').onclick=()=>{monthOffset++;renderAll()};
-
-function applyCloudRows(rows){
-  const cloud={};
-  (rows||[]).forEach(row=>{if(row.meal_date&&row.data)cloud[row.meal_date]=row.data});
-  records=cloud;persist();renderAll();
-}
-async function initializeApp(){
-  // 화면과 기존 브라우저 데이터를 먼저 표시합니다. 클라우드 상태와 무관하게 달력은 보여야 합니다.
-  setMobileView('calendar',false);
-  history.replaceState({mealView:'calendar'},'','#calendar');
-  renderAll();
-  setSyncStatus('기존 기록 확인 중…');
-
-  try{
-    // Supabase CDN이 차단되거나 느려도 로컬 식단 기능은 계속 작동합니다.
-    let client=getSupabase();
-    if(!client){
-      await new Promise(resolve=>setTimeout(resolve,1200));
-      client=getSupabase();
-    }
-    if(!client){
-      setSyncStatus('온라인 연결을 불러오지 못했어요. 이 기기의 기록은 그대로 유지됩니다.',true);
-      return;
-    }
-
-    // 반드시 현재 브라우저의 기록을 별도로 보관합니다.
-    const localSnapshot={};
-    try{Object.assign(localSnapshot,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-
-    const {data:cloudRows,error:readError}=await client.from(TABLE).select('meal_date,data');
-    if(readError)throw readError;
-    const cloudDates=new Set((cloudRows||[]).map(row=>row.meal_date));
-    const missing=Object.entries(localSnapshot)
-      .filter(([date,data])=>!cloudDates.has(date)&&data&&typeof data==='object')
-      .map(([date,data])=>({meal_date:date,data,updated_at:new Date().toISOString()}));
-
-    if(missing.length){
-      const {error:importError}=await client.from(TABLE).upsert(missing,{onConflict:'meal_date',ignoreDuplicates:true});
-      if(importError)throw importError;
-    }
-
-    const {data:allRows,error:allError}=await client.from(TABLE).select('meal_date,data');
-    if(allError)throw allError;
-
-    // 클라우드 응답이 비어 있거나 일부 날짜가 누락돼도 로컬 날짜를 지우지 않고 합칩니다.
-    const merged={};
-    (allRows||[]).forEach(row=>{if(row.meal_date&&row.data)merged[row.meal_date]=row.data});
-    Object.entries(localSnapshot).forEach(([date,data])=>{if(!Object.prototype.hasOwnProperty.call(merged,date))merged[date]=data});
-    records=merged;
-    persist();
-    renderAll();
-    setSyncStatus(missing.length?`연결 완료 · 기존 기록 ${missing.length}일 이전`:'연결 완료 · PC·모바일 실시간 동기화 사용 중');
-
-    if(syncChannel)client.removeChannel(syncChannel);
-    syncChannel=client.channel('meal-records-live')
-      .on('postgres_changes',{event:'*',schema:'public',table:TABLE},payload=>{
-        const row=payload.new||payload.old;if(!row?.meal_date)return;
-        if(payload.eventType==='DELETE')delete records[row.meal_date];
-        else if(row.data)records[row.meal_date]=row.data;
-        persist();renderAll();setSyncStatus('다른 기기의 변경사항을 반영했어요.');
-      })
-      .subscribe(status=>{
-        if(status==='SUBSCRIBED')setSyncStatus('연결 완료 · 실시간 동기화 사용 중');
-        if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setSyncStatus('실시간 연결이 불안정합니다. 새로고침해 주세요.',true);
-      });
-  }catch(error){
-    console.error(error);
-    // 연결 실패 시에도 records/localStorage는 건드리지 않습니다.
-    setSyncStatus('온라인 연결 실패 · 이 기기의 기존 기록은 유지됩니다.',true);
-  }
-}
 $('backToCalendar').onclick=()=>{if(mobileView==='form')history.back();else setMobileView('calendar',false)};
 $('navCalendar').onclick=()=>{if(mobileView==='form')history.back();else setMobileView('calendar',false)};
 $('navInput').onclick=()=>{if(mobileView!=='form'){setMobileView('form',true);renderAll()}};
@@ -417,7 +350,75 @@ window.addEventListener('popstate',event=>{
   const view=event.state?.mealView||'calendar';setMobileView(view,false);
   if(view==='form')renderFields();
 });
-initializeApp();
+
+// Render the calendar immediately. Cloud code is loaded afterwards and cannot block the page.
+setMobileView('calendar',false);
+history.replaceState({mealView:'calendar'},'',location.pathname+location.search+'#calendar');
+renderAll();
+
+function loadSupabaseLibrary(){
+  return new Promise((resolve,reject)=>{
+    if(window.supabase?.createClient){resolve();return;}
+    const script=document.createElement('script');
+    script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+    script.async=true;
+    script.onload=()=>window.supabase?.createClient?resolve():reject(new Error('Supabase 라이브러리를 초기화할 수 없습니다.'));
+    script.onerror=()=>reject(new Error('Supabase 라이브러리를 불러오지 못했습니다.'));
+    document.head.appendChild(script);
+  });
+}
+async function initializeCloudSync(){
+  setSyncStatus('달력 표시 완료 · 온라인 동기화를 확인하는 중…');
+  try{
+    await loadSupabaseLibrary();
+    supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+    // 기존 PC 데이터의 사본을 클라우드 조회 전에 확보합니다.
+    let localSnapshot={};
+    try{localSnapshot=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){console.warn('기존 로컬 데이터 해석 실패',e);}
+    const {data:cloudRows,error:readError}=await supabaseClient.from(TABLE).select('meal_date,data');
+    if(readError)throw readError;
+    const cloudMap={};
+    (cloudRows||[]).forEach(row=>{if(row.meal_date&&row.data&&typeof row.data==='object')cloudMap[row.meal_date]=row.data;});
+
+    // 기존 로컬에 값이 있는 항목은 보존하고, 클라우드에만 있는 항목은 가져옵니다.
+    const merged={...cloudMap};
+    for(const [date,localData] of Object.entries(localSnapshot)){
+      if(!localData||typeof localData!=='object')continue;
+      const combined={...(cloudMap[date]||{})};
+      for(const [field,value] of Object.entries(localData)){
+        if(String(value??'').trim()!=='' || !(field in combined))combined[field]=value;
+      }
+      merged[date]=combined;
+    }
+    const rowsToUpload=Object.entries(merged).map(([meal_date,data])=>({meal_date,data,updated_at:new Date().toISOString()}));
+    if(rowsToUpload.length){
+      const {error:uploadError}=await supabaseClient.from(TABLE).upsert(rowsToUpload,{onConflict:'meal_date'});
+      if(uploadError)throw uploadError;
+    }
+    records=merged;
+    persist();renderAll();
+    setSyncStatus('온라인 연결 완료 · PC와 모바일 동기화 중');
+
+    if(syncChannel)supabaseClient.removeChannel(syncChannel);
+    syncChannel=supabaseClient.channel('meal-records-live')
+      .on('postgres_changes',{event:'*',schema:'public',table:TABLE},payload=>{
+        const row=payload.new||payload.old;if(!row?.meal_date)return;
+        if(payload.eventType==='DELETE')delete records[row.meal_date];
+        else if(row.data&&typeof row.data==='object')records[row.meal_date]=row.data;
+        persist();renderAll();setSyncStatus('다른 기기의 변경사항을 반영했습니다.');
+      })
+      .subscribe(status=>{
+        if(status==='SUBSCRIBED')setSyncStatus('온라인 연결 완료 · 실시간 동기화 중');
+        if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setSyncStatus('실시간 연결이 불안정합니다. 이 기기의 기록은 유지됩니다.',true);
+      });
+  }catch(error){
+    console.error('Cloud sync unavailable:',error);
+    // 연결 실패 시 클라우드 응답으로 로컬 데이터를 변경하지 않습니다.
+    supabaseClient=null;
+    setSyncStatus('온라인 연결 실패 · 달력과 이 기기의 기존 기록은 그대로 유지됩니다. ('+(error?.message||'연결 오류')+')',true);
+  }
+}
+initializeCloudSync();
 </script>
 </body>
 </html>
