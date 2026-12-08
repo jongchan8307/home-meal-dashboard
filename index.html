@@ -649,14 +649,20 @@ async function save(){
       if(error)setSyncStatus('기기에는 반영했지만 온라인 삭제는 실패했습니다: '+error.message,true);
       else setSyncStatus('삭제 완료 · 다른 기기에도 반영됩니다.');
     } else setSyncStatus('삭제 내용을 이 기기에 저장했습니다. 온라인 동기화는 연결되지 않았습니다.',true);
+    setMobileView('calendar',false);
+    history.replaceState({mealView:'calendar'},'',location.pathname+location.search+'#calendar');
+    renderAll();
     return;
   }
   records[selected]=data;persist();renderAll();
-  if(!client){setSyncStatus('이 기기에 저장했습니다. 온라인 동기화는 연결되지 않았습니다.',true);return;}
+  if(!client){setSyncStatus('이 기기에 저장했습니다. 온라인 동기화는 연결되지 않았습니다.',true);setMobileView('calendar',false);history.replaceState({mealView:'calendar'},'',location.pathname+location.search+'#calendar');renderAll();return;}
   setSyncStatus('저장 중…');
   const {error}=await client.from(TABLE).upsert({meal_date:selected,data,updated_at:new Date().toISOString()},{onConflict:'meal_date'});
   if(error)setSyncStatus('이 기기에는 저장했지만 온라인 저장은 실패했습니다: '+error.message,true);
   else setSyncStatus('저장 완료 · PC와 모바일에 반영됩니다.');
+  setMobileView('calendar',false);
+  history.replaceState({mealView:'calendar'},'',location.pathname+location.search+'#calendar');
+  renderAll();
 }
 function renderAll(){renderFields();renderMonth();renderMobileList()}
 $('saveBtn').onclick=save;
