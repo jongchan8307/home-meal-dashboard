@@ -145,6 +145,24 @@ button,input,textarea{font:inherit}button{cursor:pointer}
   body.mobile-calendar .side-stack{display:none}
   body.mobile-form .month-panel{display:none}
   body.mobile-form .side-stack{display:grid;width:100%}
+
+  /* 모바일 달력 화면에서는 날짜별 식단을 목록으로 바로 보여줍니다. */
+  body.mobile-calendar .month-grid{display:none}
+  body.mobile-calendar .calendar-legend{display:none}
+  body.mobile-calendar .mobile-day-list{display:grid;grid-template-columns:1fr;gap:7px;margin-top:4px}
+  body.mobile-calendar .month-panel .panel-caption{max-width:220px}
+  body.mobile-calendar .mobile-day-card{display:flex;gap:10px;padding:11px 10px;margin:0;border-radius:12px;min-height:66px;align-items:center}
+  body.mobile-calendar .mobile-day-card.is-selected{padding:10px 9px}
+  body.mobile-calendar .mobile-date{width:48px;flex:0 0 48px}
+  body.mobile-calendar .mobile-date strong{font-size:17px}
+  body.mobile-calendar .mobile-date span{font-size:11px}
+  body.mobile-calendar .mobile-day-content{min-width:0}
+  body.mobile-calendar .mobile-day-tags{gap:4px;margin-bottom:4px}
+  body.mobile-calendar .mobile-tag{font-size:9px;padding:3px 5px}
+  body.mobile-calendar .mobile-meal{font-size:12px;line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+  body.mobile-calendar .mobile-meal b{min-width:34px;font-size:11px}
+  body.mobile-calendar .mobile-no-meal{font-size:11px}
+
   .mobile-back{display:inline-flex;align-items:center;gap:4px}
   .mobile-bottom-nav{position:fixed;z-index:50;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:7px;background:rgba(255,254,250,.96);border:1px solid #e3e9df;border-radius:16px;box-shadow:0 8px 28px rgba(44,65,48,.14);backdrop-filter:blur(12px)}
   .mobile-bottom-nav button{border:0;border-radius:11px;background:transparent;color:#718174;min-height:42px;font-size:13px;font-weight:700}
@@ -164,7 +182,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 <div class="main-grid">
   <main class="panel month-panel">
     <div class="panel-head">
-      <div><div class="panel-title">월간 식단</div><div class="panel-caption">날짜를 선택하고 식단과 특별한 일정을 기록하세요.</div></div>
+      <div><div class="panel-title">월간 식단</div><div class="panel-caption">날짜별 식단을 바로 확인하세요. 날짜를 누르면 수정할 수 있습니다.</div></div>
       <div class="month-controls">
         <button class="icon-btn" id="prevMonth" aria-label="이전 달">‹</button>
         <div class="week-label" id="monthLabel"></div>
