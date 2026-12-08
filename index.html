@@ -464,6 +464,10 @@ button,input,textarea{font:inherit}button{cursor:pointer}
   }
 }
 
+
+.past-weeks-control{display:flex;justify-content:center;margin:0 0 10px}
+.past-weeks-control button{border:1px solid var(--line);background:#f7f9f6;color:#607565;border-radius:20px;padding:7px 15px;font-size:12px;font-weight:700;cursor:pointer}
+.month-grid.hide-past-weeks>.past-week{display:none}
 </style>
 </head>
 <body>
@@ -483,6 +487,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}
         <button class="icon-btn" id="nextMonth" aria-label="다음 달">›</button>
       </div>
     </div>
+    <div class="past-weeks-control" id="pastWeeksControl" style="display:none"><button type="button" id="togglePastWeeks">지난 주 보기</button></div>
     <div class="month-grid" id="monthGrid"></div>
     <div class="mobile-day-list" id="mobileDayList"></div>
     <div class="calendar-legend"><span><i class="legend-dot sun-dot"></i>일요일·공휴일</span><span><i class="legend-dot sat-dot"></i>토요일</span></div>
@@ -517,7 +522,7 @@ const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const dateOf=s=>{let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const fmt=(d,opts={month:'long',day:'numeric',weekday:'short'})=>new Intl.DateTimeFormat('ko-KR',opts).format(d);
 let records={};try{records=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-let selected=iso(now),monthOffset=0,weekOffset=0;
+let selected=iso(now),monthOffset=0,weekOffset=0,showPastWeeks=false;
 $('todayPill').textContent=fmt(now,{year:'numeric',month:'long',day:'numeric',weekday:'long'});
 
 function mealNames(key){let day=dateOf(key).getDay();return day===0||day===6?['아침','점심','저녁']:['저녁']}
@@ -600,7 +605,8 @@ function renderMonth(){
   if(holiday)marks+=`<span class="day-mark holiday-mark">${safe(holiday)}</span>`;
   if(key===resetKey)marks+=`<span class="day-mark reset-mark">생비 리셋</span>`;
   if(r._special)marks+=`<span class="day-mark special-mark">${safe(r._special)}</span>`;
-  cells.push(`<div class="month-day ${dow===6?'sat':''} ${dow===0?'sun':''} ${holiday?'holiday':''} ${key===iso(now)?'is-today':''} ${key===selected?'is-selected':''}" data-date="${key}"><div class="day-head"><div class="day-number">${n}</div>${marks}</div>${entries}</div>`);
+  const weekIndex=Math.floor((offset+n-1)/7);
+  cells.push(`<div class="month-day ${isCurrentMonth&&weekIndex<currentWeek?'past-week':''} ${dow===6?'sat':''} ${dow===0?'sun':''} ${holiday?'holiday':''} ${key===iso(now)?'is-today':''} ${key===selected?'is-selected':''}" data-date="${key}"><div class="day-head"><div class="day-number">${n}</div>${marks}</div>${entries}</div>`);
  }
  $('monthGrid').innerHTML=cells.join('');
  document.querySelectorAll('.month-day[data-date]').forEach(el=>el.onclick=()=>{selected=el.dataset.date;setMobileView('form',true);renderAll()});
@@ -666,8 +672,9 @@ async function save(){
 }
 function renderAll(){renderFields();renderMonth();renderMobileList()}
 $('saveBtn').onclick=save;
-$('prevMonth').onclick=()=>{monthOffset--;renderAll()};
-$('nextMonth').onclick=()=>{monthOffset++;renderAll()};
+$('togglePastWeeks').onclick=()=>{showPastWeeks=!showPastWeeks;renderMonth()};
+$('prevMonth').onclick=()=>{monthOffset--;showPastWeeks=false;renderAll()};
+$('nextMonth').onclick=()=>{monthOffset++;showPastWeeks=false;renderAll()};
 $('backToCalendar').onclick=()=>{if(mobileView==='form')history.back();else setMobileView('calendar',false)};
 $('navCalendar').onclick=()=>{if(mobileView==='form')history.back();else setMobileView('calendar',false)};
 $('navInput').onclick=()=>{if(mobileView!=='form'){setMobileView('form',true);renderAll()}};
