@@ -170,6 +170,120 @@ button,input,textarea{font:inherit}button{cursor:pointer}
   .app{padding-bottom:88px}
 }
 
+
+/* Mobile weekly meal board: 2-column tiles instead of a long daily list */
+@media(max-width:620px){
+  body.mobile-calendar .mobile-day-list{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+    margin-top:5px;
+  }
+  body.mobile-calendar .mobile-day-card{
+    appearance:none;
+    -webkit-appearance:none;
+    width:100%;
+    min-width:0;
+    min-height:126px;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:8px;
+    padding:10px 9px;
+    margin:0;
+    border:1px solid var(--line);
+    border-radius:13px;
+    background:#fff;
+    color:var(--ink);
+    text-align:left;
+  }
+  body.mobile-calendar .mobile-day-card.is-selected{
+    padding:9px 8px;
+    border:2px solid var(--green);
+    background:#f4f8f1;
+  }
+  body.mobile-calendar .mobile-day-card.is-today:not(.is-selected){
+    background:#f5f8f0;
+    border-color:#c6d5c2;
+  }
+  body.mobile-calendar .mobile-card-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:5px;
+    min-width:0;
+  }
+  body.mobile-calendar .mobile-date{
+    display:flex;
+    align-items:baseline;
+    gap:4px;
+    width:auto;
+    flex:0 0 auto;
+  }
+  body.mobile-calendar .mobile-date strong{font-size:16px;line-height:1.2;color:#405448}
+  body.mobile-calendar .mobile-day-card.sat .mobile-date strong{color:#477db7}
+  body.mobile-calendar .mobile-day-card.sun .mobile-date strong{color:#d66a62}
+  body.mobile-calendar .mobile-date span{font-size:10px;color:#89958d;font-weight:700}
+  body.mobile-calendar .mobile-day-tags{
+    display:flex;
+    justify-content:flex-end;
+    flex-wrap:nowrap;
+    min-width:0;
+    gap:3px;
+    margin:0;
+    overflow:hidden;
+  }
+  body.mobile-calendar .mobile-tag{
+    max-width:72px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    font-size:8px;
+    padding:3px 4px;
+  }
+  body.mobile-calendar .mobile-day-content{display:grid;gap:5px;min-width:0}
+  body.mobile-calendar .mobile-meal{
+    display:flex;
+    align-items:flex-start;
+    gap:5px;
+    min-width:0;
+    margin:0;
+    padding:0;
+    font-size:10px;
+    line-height:1.35;
+    color:#405448;
+  }
+  body.mobile-calendar .mobile-meal b{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    flex:0 0 28px;
+    min-width:28px;
+    padding:2px 3px;
+    border-radius:4px;
+    background:#e8f0e6;
+    color:#52745a;
+    font-size:9px;
+  }
+  body.mobile-calendar .mobile-meal span{
+    display:-webkit-box;
+    min-width:0;
+    overflow:hidden;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    overflow-wrap:anywhere;
+  }
+  body.mobile-calendar .mobile-meal.empty span{color:#a6afa6}
+  body.mobile-calendar .month-controls .week-label{font-size:12px;min-width:90px;white-space:nowrap}
+  body.mobile-calendar .month-panel .panel-head{gap:4px}
+}
+@media(max-width:360px){
+  body.mobile-calendar .mobile-day-card{min-height:132px;padding:9px 7px}
+  body.mobile-calendar .mobile-date strong{font-size:15px}
+  body.mobile-calendar .mobile-meal{font-size:9px}
+  body.mobile-calendar .mobile-meal b{flex-basis:25px;min-width:25px;font-size:8px}
+}
+
 </style>
 </head>
 <body>
@@ -182,7 +296,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 <div class="main-grid">
   <main class="panel month-panel">
     <div class="panel-head">
-      <div><div class="panel-title">월간 식단</div><div class="panel-caption">날짜별 식단을 바로 확인하세요. 날짜를 누르면 수정할 수 있습니다.</div></div>
+      <div><div class="panel-title" id="calendarTitle">월간 식단</div><div class="panel-caption" id="calendarCaption">날짜를 선택하면 식단을 확인하고 수정할 수 있습니다.</div></div>
       <div class="month-controls">
         <button class="icon-btn" id="prevMonth" aria-label="이전 달">‹</button>
         <div class="week-label" id="monthLabel"></div>
@@ -223,7 +337,7 @@ const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const dateOf=s=>{let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const fmt=(d,opts={month:'long',day:'numeric',weekday:'short'})=>new Intl.DateTimeFormat('ko-KR',opts).format(d);
 let records={};try{records=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-let selected=iso(now),monthOffset=0;
+let selected=iso(now),monthOffset=0,weekOffset=0;
 $('todayPill').textContent=fmt(now,{year:'numeric',month:'long',day:'numeric',weekday:'long'});
 
 function mealNames(key){let day=dateOf(key).getDay();return day===0||day===6?['아침','점심','저녁']:['저녁']}
@@ -296,25 +410,69 @@ function renderMonth(){
  document.querySelectorAll('.month-day[data-date]').forEach(el=>el.onclick=()=>{selected=el.dataset.date;setMobileView('form',true);renderAll()});
 }
 function renderMobileList(){
- const first=new Date(now.getFullYear(),now.getMonth()+monthOffset,1);
- const year=first.getFullYear(),month=first.getMonth(),days=new Date(year,month+1,0).getDate(),resetKey=resetDate(year,month);
+ // 모바일에서는 이번 주 7일을 2열 보드로 표시해 한눈에 식단을 볼 수 있게 합니다.
+ const weekStart=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ weekStart.setHours(0,0,0,0);
+ const mondayOffset=(weekStart.getDay()+6)%7;
+ weekStart.setDate(weekStart.getDate()-mondayOffset+(weekOffset*7));
+ const weekEnd=new Date(weekStart);
+ weekEnd.setDate(weekStart.getDate()+6);
+ const isMobile=window.matchMedia('(max-width: 620px)').matches;
+
+ if(isMobile){
+  const startLabel=`${weekStart.getMonth()+1}월 ${weekStart.getDate()}일`;
+  const endLabel=`${weekEnd.getMonth()+1}월 ${weekEnd.getDate()}일`;
+  $('calendarTitle').textContent='주간 식단';
+  $('calendarCaption').textContent='이번 주 메뉴를 한눈에 확인하세요. 카드를 누르면 수정할 수 있습니다.';
+  $('monthLabel').textContent=`${weekStart.getMonth()+1}/${weekStart.getDate()} – ${weekEnd.getMonth()+1}/${weekEnd.getDate()}`;
+  $('prevMonth').setAttribute('aria-label','이전 주');
+  $('nextMonth').setAttribute('aria-label','다음 주');
+ }else{
+  $('calendarTitle').textContent='월간 식단';
+  $('calendarCaption').textContent='날짜를 선택하면 식단을 확인하고 수정할 수 있습니다.';
+  $('prevMonth').setAttribute('aria-label','이전 달');
+  $('nextMonth').setAttribute('aria-label','다음 달');
+ }
+
+ const dayNames=['일','월','화','수','목','금','토'];
  let html='';
- for(let n=1;n<=days;n++){
-  const d=new Date(year,month,n),key=iso(d),r=records[key]||{},dow=d.getDay(),holiday=holidayName(key),weekend=dow===0||dow===6;
-  const hasWeekendMeal=weekend&&['아침','점심','저녁'].some(k=>String(r[k]||'').trim());
-  let meals='';
-  if(weekend){
-   if(hasWeekendMeal) meals=['아침','점심','저녁'].map(k=>`<div class="mobile-meal ${String(r[k]||'').trim()?'':'empty'}"><b>${k}</b>${safe(String(r[k]||'').trim())||'미입력'}</div>`).join('');
-   else meals='<div class="mobile-no-meal">식단 미등록</div>';
-  }else meals=`<div class="mobile-meal ${String(r['저녁']||'').trim()?'':'empty'}"><b>저녁</b>${safe(String(r['저녁']||'').trim())||'미입력'}</div>`;
-  let tags='';
-  if(holiday)tags+=`<span class="mobile-tag">${safe(holiday)}</span>`;
-  if(key===resetKey)tags+='<span class="mobile-tag reset">생비 리셋</span>';
-  if(r._special)tags+=`<span class="mobile-tag special">${safe(r._special)}</span>`;
-  html+=`<div class="mobile-day-card ${key===selected?'is-selected':''}" data-mobile-date="${key}"><div class="mobile-date ${dow===6?'sat':''} ${dow===0||holiday?'sun':''}"><strong>${n}일</strong><span>${['일','월','화','수','목','금','토'][dow]}</span></div><div class="mobile-day-content">${tags?`<div class="mobile-day-tags">${tags}</div>`:''}${meals}</div></div>`;
+ for(let i=0;i<7;i++){
+  const d=new Date(weekStart);
+  d.setDate(weekStart.getDate()+i);
+  const key=iso(d),r=records[key]||{},dow=d.getDay(),holiday=holidayName(key);
+  const weekend=dow===0||dow===6;
+  const names=weekend?['아침','점심','저녁']:['저녁'];
+  const meals=names.map(name=>{
+   const value=String(r[name]||'').trim();
+   return `<div class="mobile-meal ${value?'filled':'empty'}"><b>${name}</b><span>${value?safe(value):'미입력'}</span></div>`;
+  }).join('');
+
+  const tags=[];
+  if(holiday)tags.push(`<span class="mobile-tag">${safe(holiday)}</span>`);
+  if(key===resetDate(d.getFullYear(),d.getMonth()))tags.push('<span class="mobile-tag reset">생비 리셋</span>');
+  if(r._special)tags.push(`<span class="mobile-tag special">${safe(r._special)}</span>`);
+  const classes=[
+   'mobile-day-card',
+   key===selected?'is-selected':'',
+   key===iso(now)?'is-today':'',
+   dow===6?'sat':'',
+   dow===0||holiday?'sun':''
+  ].filter(Boolean).join(' ');
+  html+=`<button type="button" class="${classes}" data-mobile-date="${key}" aria-label="${key} 식단 수정">
+    <div class="mobile-card-head">
+      <div class="mobile-date"><strong>${d.getDate()}일</strong><span>${dayNames[dow]}요일</span></div>
+      <div class="mobile-day-tags">${tags.join('')}</div>
+    </div>
+    <div class="mobile-day-content">${meals}</div>
+  </button>`;
  }
  $('mobileDayList').innerHTML=html;
- document.querySelectorAll('.mobile-day-card').forEach(el=>el.onclick=()=>{selected=el.dataset.mobileDate;setMobileView('form',true);renderAll();$('selectedDate').scrollIntoView({behavior:'smooth',block:'start'})});
+ document.querySelectorAll('.mobile-day-card[data-mobile-date]').forEach(el=>el.onclick=()=>{
+  selected=el.dataset.mobileDate;
+  setMobileView('form',true);
+  renderAll();
+  $('selectedDate').scrollIntoView({behavior:'smooth',block:'start'});
+ });
 }
 function persist(){
   try{localStorage.setItem(KEY,JSON.stringify(records));return true}
@@ -359,8 +517,8 @@ async function save(){
 }
 function renderAll(){renderFields();renderMonth();renderMobileList()}
 $('saveBtn').onclick=save;
-$('prevMonth').onclick=()=>{monthOffset--;renderAll()};
-$('nextMonth').onclick=()=>{monthOffset++;renderAll()};
+$('prevMonth').onclick=()=>{if(window.matchMedia('(max-width: 620px)').matches)weekOffset--;else monthOffset--;renderAll()};
+$('nextMonth').onclick=()=>{if(window.matchMedia('(max-width: 620px)').matches)weekOffset++;else monthOffset++;renderAll()};
 $('backToCalendar').onclick=()=>{if(mobileView==='form')history.back();else setMobileView('calendar',false)};
 $('navCalendar').onclick=()=>{if(mobileView==='form')history.back();else setMobileView('calendar',false)};
 $('navInput').onclick=()=>{if(mobileView!=='form'){setMobileView('form',true);renderAll()}};
