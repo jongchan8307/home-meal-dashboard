@@ -586,6 +586,11 @@ function renderMonth(){
  let first=new Date(now.getFullYear(),now.getMonth()+monthOffset,1);
  let year=first.getFullYear(),month=first.getMonth();
  $('monthLabel').textContent=`${year}년 ${month+1}월`;
+ const isCurrentMonth=monthOffset===0;
+ const currentWeek=isCurrentMonth?Math.floor((((first.getDay()+6)%7)+now.getDate()-1)/7):0;
+ $('pastWeeksControl').style.display=isCurrentMonth&&currentWeek>0?'flex':'none';
+ $('togglePastWeeks').textContent=showPastWeeks?'지난 주 숨기기':'지난 주 보기';
+ $('monthGrid').classList.toggle('hide-past-weeks',isCurrentMonth&&!showPastWeeks);
  let offset=(first.getDay()+6)%7,days=new Date(year,month+1,0).getDate(),cells=[];
  ['월','화','수','목','금','토','일'].forEach((w,i)=>cells.push(`<div class="month-weekday ${i===5?'sat':i===6?'sun':''}">${w}</div>`));
  for(let i=0;i<offset;i++)cells.push('<div class="month-day blank"></div>');
