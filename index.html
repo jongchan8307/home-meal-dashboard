@@ -440,6 +440,30 @@ button,input,textarea{font:inherit}button{cursor:pointer}
   body.mobile-calendar .month-day .month-entry{font-size:7px}
 }
 
+/* Mobile calendar: preserve line breaks and paragraph spacing entered in meal notes */
+@media(max-width:620px){
+  body.mobile-calendar .month-day{
+    height:auto !important;
+    min-height:67px !important;
+    overflow:visible !important;
+  }
+  body.mobile-calendar .month-day .month-entry{
+    height:auto !important;
+    max-height:none !important;
+    overflow:visible !important;
+    white-space:pre-wrap !important;
+    line-height:1.4 !important;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+  body.mobile-calendar .month-day .month-entry span{
+    white-space:pre-wrap !important;
+    display:inline !important;
+    overflow:visible !important;
+    text-overflow:clip !important;
+  }
+}
+
 </style>
 </head>
 <body>
