@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Table Note | 우리집 식단</title>
+<title>Table Note | 우리집 생활 대시보드</title>
 <style>
 
 :root{--bg:#f7f7f2;--paper:#fffefa;--ink:#26352e;--muted:#89958d;--line:#e9ede6;--green:#456b54;--green2:#dce9dd;--lime:#edf2df;--shadow:0 12px 35px rgba(44,65,48,.06)}
@@ -481,6 +481,42 @@ button,input,textarea{font:inherit}button{cursor:pointer}
  body.mobile-calendar .month-day .dinner-entry{background:transparent !important}
 }
 @media(min-width:621px){.past-weeks-control{display:none !important}}
+
+/* 통합 생활 대시보드 */
+.app-nav{display:flex;gap:8px;margin:0 0 22px;padding:6px;background:#edf1e9;border-radius:14px;width:max-content;max-width:100%}
+.app-nav button{border:0;background:transparent;padding:10px 18px;border-radius:10px;color:#65736a;font-weight:800;font-size:13px}
+.app-nav button.active{background:#456b54;color:white;box-shadow:0 3px 10px #456b5425}
+.page-view{display:none}.page-view.active{display:block}
+.dash-welcome{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 18px;gap:12px}.dash-welcome h1{font-size:25px;margin:0 0 6px;letter-spacing:-1px}.dash-welcome p{margin:0;color:#89958d;font-size:12px}
+.dash-month{display:flex;align-items:center;gap:8px}.dash-month input{border:1px solid var(--line);border-radius:10px;padding:9px;background:#fffefa;color:var(--ink)}
+.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.summary-card{background:#fffefa;border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}.summary-card .label{font-size:11px;color:#89958d;font-weight:700}.summary-card .value{font-size:23px;font-weight:900;margin-top:9px;letter-spacing:-.7px}.summary-card .sub{font-size:10px;color:#9aa49b;margin-top:5px}.summary-card.highlight{background:#456b54;color:white;border-color:#456b54}.summary-card.highlight .label,.summary-card.highlight .sub{color:#d9e7dc}
+.dash-columns{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);gap:16px}.dash-panel{background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);min-width:0}.dash-panel h2{font-size:15px;margin:0 0 15px}.quick-list{display:grid;gap:0}.quick-row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}.quick-row:last-child{border-bottom:0}.quick-row span{color:#718174}.quick-row b{color:#344b3b}
+.expense-layout{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.6fr);gap:16px;align-items:start}.expense-form{display:grid;gap:10px}.expense-form label{font-size:11px;font-weight:800;color:#526257;display:block;margin-bottom:5px}.expense-form input,.expense-form select{width:100%;border:1px solid #dfe7dc;border-radius:10px;padding:11px;background:#fffefa;color:var(--ink);font-size:13px}.expense-form button{border:0;border-radius:11px;background:var(--green);color:white;padding:12px;font-weight:800}.expense-table-wrap{overflow:auto}.expense-table{width:100%;border-collapse:collapse;font-size:12px;min-width:500px}.expense-table th{background:#f0f4eb;color:#526257;font-weight:800;text-align:center;padding:11px 8px}.expense-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}.expense-table td.num{text-align:right;font-variant-numeric:tabular-nums}.expense-table td.center{text-align:center}.expense-table .del{border:0;background:transparent;color:#b56a60;font-weight:800}.expense-empty{text-align:center!important;color:#9aa49b;padding:28px!important}.expense-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}.expense-group-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fffefa;min-width:0}.expense-group-head{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:12px 12px;background:#f0f4eb}.expense-group-head strong{font-size:13px;color:#344b3b}.expense-group-head b{font-size:13px;color:#344b3b;white-space:nowrap}.expense-group-card .expense-table{min-width:0;table-layout:fixed;font-size:11px}.expense-group-card .expense-table th{padding:8px 4px}.expense-group-card .expense-table td{padding:8px 4px;overflow-wrap:anywhere}.expense-group-card .expense-table td:nth-child(2){word-break:keep-all}.expense-group-card .expense-table .del{font-size:10px;padding:2px}.category-bars{display:grid;gap:12px}.category-row{display:grid;grid-template-columns:72px 1fr 90px;gap:8px;align-items:center;font-size:11px}.bar-track{height:8px;background:#edf1e9;border-radius:9px;overflow:hidden}.bar-fill{height:100%;background:#78977a;border-radius:9px}.category-row b{text-align:right;font-size:11px}
+@media(max-width:800px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-columns,.expense-layout{grid-template-columns:1fr}}
+@media(max-width:620px){.app-nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:15px}.app-nav button{padding:10px 5px;font-size:12px}.dash-welcome{align-items:flex-start;flex-direction:column}.dash-welcome h1{font-size:21px}.dash-month{width:100%}.dash-month input{flex:1}.summary-grid{gap:8px}.summary-card{padding:13px;border-radius:14px}.summary-card .value{font-size:19px}.dash-panel{padding:14px;border-radius:15px}.expense-layout{gap:12px}.expense-table{min-width:460px}.expense-groups{display:grid;grid-template-columns:repeat(3,minmax(225px,1fr));overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}.expense-group-card{scroll-snap-align:start}.expense-group-card .expense-table{min-width:0}.expense-group-card .expense-table th,.expense-group-card .expense-table td{padding:8px 5px}}
+
+
+/* 지출 내역은 행 전체를 눌러 상세 확인 */
+.expense-click-row{cursor:pointer;transition:background .15s ease}
+.expense-click-row:hover{background:#f3f7f3}
+.expense-click-row:focus{outline:2px solid #8aa994;outline-offset:-2px}
+
+/* 지출 수정 모달 */
+.expense-modal{position:fixed;inset:0;z-index:9999;background:rgba(22,34,26,.48);display:none;align-items:center;justify-content:center;padding:18px}
+.expense-modal.open{display:flex}
+.expense-modal-card{width:min(440px,100%);background:#fff;border-radius:18px;padding:22px;box-shadow:0 18px 60px #0003}
+.expense-modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.expense-modal-head h3{margin:0;font-size:19px;color:#304638}
+.expense-modal-close{border:0;background:#f0f3ef;border-radius:50%;width:32px;height:32px;font-size:20px;cursor:pointer}
+.expense-edit-grid{display:grid;gap:12px}
+.expense-edit-grid label{display:grid;gap:6px;font-size:12px;font-weight:800;color:#65736a}
+.expense-edit-grid input,.expense-edit-grid select{width:100%;box-sizing:border-box;border:1px solid #dce4dc;border-radius:9px;padding:11px 12px;font:inherit;font-size:14px;color:#26372c;background:#fff}
+.expense-modal-actions{display:flex;gap:8px;margin-top:20px}
+.expense-modal-actions button{border:0;border-radius:9px;padding:11px 14px;font-weight:800;cursor:pointer}
+.expense-modal-actions .delete-edit{background:#fff0ee;color:#bd5148;margin-right:auto}
+.expense-modal-actions .cancel-edit{background:#eef2ed;color:#526257}
+.expense-modal-actions .save-edit{background:#456b54;color:#fff;flex:1}
+
 </style>
 </head>
 <body>
@@ -489,7 +525,25 @@ button,input,textarea{font:inherit}button{cursor:pointer}
   <div class="brand"><div class="logo">✳</div><div><div class="brand-name">TABLE NOTE</div><div class="brand-sub">OUR HOME MEAL PLANNER</div></div></div>
   <div class="top-right"><div class="today-pill" id="todayPill"></div></div>
 </header>
-
+<nav class="app-nav" aria-label="주요 메뉴">
+ <button type="button" class="active" data-page="home">홈 대시보드</button>
+ <button type="button" data-page="meal">식단관리</button>
+ <button type="button" data-page="expense">가계부</button>
+</nav>
+<section id="homePage" class="page-view active">
+ <div class="dash-welcome"><div><h1>우리집 생활 대시보드</h1><p>급여일 기준으로 매월 10일부터 다음 달 9일까지 관리합니다.</p></div><div class="dash-month"><input type="month" id="homeMonth"><small id="homeCycleLabel"></small></div></div>
+ <div class="summary-grid">
+  <div class="summary-card"><div class="label">이번 급여기간 생활비 예산</div><div class="value" id="budgetTotal">-</div><div class="sub">설정한 급여기간 예산</div></div>
+  <div class="summary-card"><div class="label">이번 급여기간 지출</div><div class="value" id="spentTotal">0원</div><div class="sub">등록된 지출 합계</div></div>
+  <div class="summary-card highlight"><div class="label">남은 생활비</div><div class="value" id="remainingTotal">-</div><div class="sub">예산에서 지출을 뺀 금액</div></div>
+  <div class="summary-card"><div class="label">이번 급여기간 식비</div><div class="value" id="foodTotal">0원</div><div class="sub">식대 항목 지출</div></div>
+ </div>
+ <div class="dash-columns">
+  <section class="dash-panel"><h2>최근 지출 내역</h2><div id="homeRecent" class="quick-list"><div class="empty">아직 등록된 지출이 없습니다.</div></div></section>
+  <section class="dash-panel"><h2>구분별 지출</h2><div id="homeCategories" class="category-bars"><div class="empty">지출을 입력하면 분석이 표시됩니다.</div></div></section>
+ </div>
+</section>
+<section id="mealPage" class="page-view">
 <div class="main-grid">
   <main class="panel month-panel">
     <div class="panel-head">
@@ -516,6 +570,33 @@ button,input,textarea{font:inherit}button{cursor:pointer}
     </section>
   </aside>
 </div>
+</section>
+<section id="expensePage" class="page-view">
+ <div class="dash-welcome"><div><h1>가계부</h1><p>매월 10일이 주말이면 직전 금요일을 급여일로 적용해 다음 급여일 전날까지 집계합니다.</p></div><div class="dash-month"><input type="month" id="expenseMonth"><small id="expenseCycleRange"></small></div></div>
+ <div class="dash-panel" style="margin-top:16px"><div class="panel-head"><h2 style="margin:0">급여기간 예산 설정</h2></div><div class="expense-form" style="grid-template-columns:minmax(0,260px) auto;align-items:end"><div><label for="budgetInput">급여기간 생활비 예산 (원)</label><input id="budgetInput" type="number" min="0" step="1" placeholder="예: 4000000"></div><button type="button" id="saveBudget" style="max-width:180px">예산 저장</button></div></div>
+ <div class="summary-grid">
+  <div class="summary-card"><div class="label">생활비 예산</div><div class="value" id="ledgerBudget">-</div><div class="sub">급여기간 예산 설정</div></div>
+  <div class="summary-card"><div class="label">총 지출</div><div class="value" id="ledgerSpent">0원</div><div class="sub">선택한 급여기간 기준</div></div>
+  <div class="summary-card highlight"><div class="label">잔액</div><div class="value" id="ledgerRemain">-</div><div class="sub">예산 - 지출</div></div>
+  <div class="summary-card"><div class="label">등록 건수</div><div class="value" id="ledgerCount">0건</div><div class="sub">선택한 급여기간 기준</div></div>
+ </div>
+ <div class="expense-layout">
+  <section class="dash-panel"><h2>지출 입력</h2>
+   <form id="expenseForm" class="expense-form">
+    <div><label for="expenseDate">날짜</label><input id="expenseDate" type="date" required></div>
+    <div><label for="expenseGroup">구분</label><select id="expenseGroup"><option value="민재">민재</option><option value="생활비">생활비</option><option value="식대">식대</option></select></div>
+    <div><label for="expenseMemo">상세 내용</label><input id="expenseMemo" maxlength="80" placeholder="예: 마트 장보기" required></div>
+    <div><label for="expenseAmount">금액 (원)</label><input id="expenseAmount" type="number" step="1" placeholder="금액 입력 (환급은 - 금액)" required></div>
+    <button type="submit">지출 저장하기</button>
+    <div class="form-hint" id="expenseSyncHint">첨부한 가계부 51건을 입력했습니다. 환급·정산 금액은 음수로 기록할 수 있습니다.</div>
+   </form>
+  </section>
+  <section class="dash-panel"><div class="panel-head"><h2 style="margin:0">지출 내역</h2><span class="panel-caption" id="expenseMonthLabel"></span></div>
+   <div id="expenseRows" class="expense-groups"><div class="expense-empty">등록된 지출이 없습니다.</div></div>
+  </section>
+ </div>
+ 
+</section>
 <div class="sync-status" id="syncStatus" role="status" aria-live="polite">이 기기에 기록을 안전하게 표시하는 중…</div>
 <div class="footer"><span>TABLE NOTE · OUR HOME MEAL PLANNER</span><span>간단하게 기록하고, 편하게 확인하기</span></div>
 </div>
@@ -523,6 +604,25 @@ button,input,textarea{font:inherit}button{cursor:pointer}
   <button id="navCalendar" type="button" class="active">달력</button>
   <button id="navInput" type="button">식단 입력</button>
 </nav>
+
+<div id="expenseEditModal" class="expense-modal" aria-hidden="true">
+ <div class="expense-modal-card" role="dialog" aria-modal="true" aria-labelledby="expenseEditTitle">
+  <div class="expense-modal-head"><h3 id="expenseEditTitle">지출 내역 상세</h3><button type="button" class="expense-modal-close" id="expenseEditClose" aria-label="닫기">×</button></div>
+  <form id="expenseEditForm">
+   <div class="expense-edit-grid">
+    <label>날짜<input type="date" id="editExpenseDate" required></label>
+    <label>구분<select id="editExpenseGroup"><option>민재</option><option>생활비</option><option>식대</option></select></label>
+    <label>내용<input type="text" id="editExpenseMemo" maxlength="100" required></label>
+    <label>금액<input type="number" id="editExpenseAmount" step="1" required></label>
+   </div>
+   <div class="expense-modal-actions">
+    <button type="button" class="delete-edit" id="deleteExpenseFromEdit">삭제</button>
+    <button type="button" class="cancel-edit" id="cancelExpenseEdit">취소</button>
+    <button type="submit" class="save-edit">수정 저장</button>
+   </div>
+  </form>
+ </div>
+</div>
 
 <script>
 const $=id=>document.getElementById(id), KEY='homeMealDashboard_v1';
@@ -790,7 +890,84 @@ async function initializeCloudSync(){
     setSyncStatus('온라인 연결 실패 · 달력과 이 기기의 기존 기록은 그대로 유지됩니다. ('+(error?.message||'연결 오류')+')',true);
   }
 }
-initializeCloudSync();
+
+// 가계부: 식단 데이터와 분리된 독립 저장 구조
+const EXPENSE_KEY='homeHouseholdExpenses_v1', BUDGET_KEY='homeHouseholdBudget_v1';
+let expenses=[];try{expenses=JSON.parse(localStorage.getItem(EXPENSE_KEY)||'[]')}catch(e){}
+const screenshotSeed=[{"id":"seed_20261108_minjae_01","date":"2026-11-08","group":"민재","category":"기타","memo":"용돈","amount":3000,"createdAt":1794096000000},{"id":"seed_20261114_minjae_02","date":"2026-11-14","group":"민재","category":"기타","memo":"롯데월드","amount":30000,"createdAt":1794096000000},{"id":"seed_20261115_minjae_03","date":"2026-11-15","group":"민재","category":"기타","memo":"용돈","amount":3000,"createdAt":1794096000000},{"id":"seed_20261122_minjae_04","date":"2026-11-22","group":"민재","category":"기타","memo":"병원","amount":15400,"createdAt":1794096000000},{"id":"seed_20261122_minjae_05","date":"2026-11-22","group":"민재","category":"기타","memo":"약","amount":6100,"createdAt":1794096000000},{"id":"seed_20261122_minjae_06","date":"2026-11-22","group":"민재","category":"기타","memo":"용돈","amount":3000,"createdAt":1794096000000},{"id":"seed_20261123_minjae_07","date":"2026-11-23","group":"민재","category":"기타","memo":"쿠팡 마스크 리필","amount":10000,"createdAt":1794096000000},{"id":"seed_20261127_minjae_08","date":"2026-11-27","group":"민재","category":"기타","memo":"몽티기외","amount":121890,"createdAt":1794096000000},{"id":"seed_20261127_minjae_09","date":"2026-11-27","group":"민재","category":"기타","memo":"클라우드","amount":14000,"createdAt":1794096000000},{"id":"seed_20261128_minjae_10","date":"2026-11-28","group":"민재","category":"기타","memo":"치과","amount":10900,"createdAt":1794096000000},{"id":"seed_20261128_minjae_11","date":"2026-11-28","group":"민재","category":"기타","memo":"식용유","amount":4480,"createdAt":1794096000000},{"id":"seed_20261129_minjae_12","date":"2026-11-29","group":"민재","category":"기타","memo":"용돈","amount":1600,"createdAt":1794096000000},{"id":"seed_20261201_minjae_13","date":"2026-12-01","group":"민재","category":"기타","memo":"약국","amount":7300,"createdAt":1794096000000},{"id":"seed_20261203_minjae_14","date":"2026-12-03","group":"민재","category":"기타","memo":"실비정산","amount":-21500,"createdAt":1794096000000},{"id":"seed_20261206_minjae_15","date":"2026-12-06","group":"민재","category":"기타","memo":"용돈","amount":3000,"createdAt":1794096000000},{"id":"seed_20261110_living_01","date":"2026-11-10","group":"생활비","category":"기타","memo":"현대카드 정산","amount":625160,"createdAt":1794096000000},{"id":"seed_20261110_living_02","date":"2026-11-10","group":"생활비","category":"기타","memo":"종합 정산","amount":192140,"createdAt":1794096000000},{"id":"seed_20261110_living_03","date":"2026-11-10","group":"생활비","category":"기타","memo":"미화 정산","amount":160150,"createdAt":1794096000000},{"id":"seed_20261111_living_04","date":"2026-11-11","group":"생활비","category":"기타","memo":"하이패스","amount":10920,"createdAt":1794096000000},{"id":"seed_20261112_living_05","date":"2026-11-12","group":"생활비","category":"기타","memo":"자동차 할부","amount":780786,"createdAt":1794096000000},{"id":"seed_20261116_living_06","date":"2026-11-16","group":"생활비","category":"기타","memo":"아이스팩토리+뽑기","amount":16350,"createdAt":1794096000000},{"id":"seed_20261120_living_07","date":"2026-11-20","group":"생활비","category":"기타","memo":"약(파스, 근육통)","amount":13000,"createdAt":1794096000000},{"id":"seed_20261120_living_08","date":"2026-11-20","group":"생활비","category":"기타","memo":"편의점(술, 음료)","amount":8350,"createdAt":1794096000000},{"id":"seed_20261123_living_09","date":"2026-11-23","group":"생활비","category":"기타","memo":"대출+이자(예정)","amount":1251925,"createdAt":1794096000000},{"id":"seed_20261123_living_10","date":"2026-11-23","group":"생활비","category":"기타","memo":"차량 충전","amount":14300,"createdAt":1794096000000},{"id":"seed_20261123_living_11","date":"2026-11-23","group":"생활비","category":"기타","memo":"부장님 선물","amount":32000,"createdAt":1794096000000},{"id":"seed_20261123_living_12","date":"2026-11-23","group":"생활비","category":"기타","memo":"종합 병원","amount":23050,"createdAt":1794096000000},{"id":"seed_20261125_living_13","date":"2026-11-25","group":"생활비","category":"기타","memo":"TV, 인터넷","amount":35200,"createdAt":1794096000000},{"id":"seed_20261128_living_14","date":"2026-11-28","group":"생활비","category":"기타","memo":"빵","amount":15350,"createdAt":1794096000000},{"id":"seed_20261202_living_15","date":"2026-12-02","group":"생활비","category":"기타","memo":"차량 충전","amount":12300,"createdAt":1794096000000},{"id":"seed_20261204_living_16","date":"2026-12-04","group":"생활비","category":"기타","memo":"현카 연회비","amount":10000,"createdAt":1794096000000},{"id":"seed_20261110_food_01","date":"2026-11-10","group":"식대","category":"기타","memo":"짜장면","amount":30000,"createdAt":1794096000000},{"id":"seed_20261111_food_02","date":"2026-11-11","group":"식대","category":"기타","memo":"쿠팡","amount":43000,"createdAt":1794096000000},{"id":"seed_20261111_food_03","date":"2026-11-11","group":"식대","category":"기타","memo":"엔마트","amount":38370,"createdAt":1794096000000},{"id":"seed_20261113_food_04","date":"2026-11-13","group":"식대","category":"기타","memo":"닭밥","amount":25000,"createdAt":1794096000000},{"id":"seed_20261114_food_05","date":"2026-11-14","group":"식대","category":"기타","memo":"권구성","amount":23000,"createdAt":1794096000000},{"id":"seed_20261114_food_06","date":"2026-11-14","group":"식대","category":"기타","memo":"이마트","amount":35210,"createdAt":1794096000000},{"id":"seed_20261114_food_07","date":"2026-11-14","group":"식대","category":"기타","memo":"참치","amount":33900,"createdAt":1794096000000},{"id":"seed_20261119_food_08","date":"2026-11-19","group":"식대","category":"기타","memo":"쿠팡쌀","amount":20000,"createdAt":1794096000000},{"id":"seed_20261120_food_09","date":"2026-11-20","group":"식대","category":"기타","memo":"이마트","amount":28000,"createdAt":1794096000000},{"id":"seed_20261120_food_10","date":"2026-11-20","group":"식대","category":"기타","memo":"롯데마트","amount":5850,"createdAt":1794096000000},{"id":"seed_20261121_food_11","date":"2026-11-21","group":"식대","category":"기타","memo":"빵","amount":12500,"createdAt":1794096000000},{"id":"seed_20261121_food_12","date":"2026-11-21","group":"식대","category":"기타","memo":"미연네 칼국수","amount":40000,"createdAt":1794096000000},{"id":"seed_20261121_food_13","date":"2026-11-21","group":"식대","category":"기타","memo":"홍어","amount":14000,"createdAt":1794096000000},{"id":"seed_20261122_food_14","date":"2026-11-22","group":"식대","category":"기타","memo":"콩나물 국밥","amount":32000,"createdAt":1794096000000},{"id":"seed_20261123_food_15","date":"2026-11-23","group":"식대","category":"기타","memo":"컬리","amount":15000,"createdAt":1794096000000},{"id":"seed_20261123_food_16","date":"2026-11-23","group":"식대","category":"기타","memo":"쿠팡 치약외","amount":18000,"createdAt":1794096000000},{"id":"seed_20261129_food_17","date":"2026-11-29","group":"식대","category":"기타","memo":"생선구이","amount":48000,"createdAt":1794096000000},{"id":"seed_20261129_food_18","date":"2026-11-29","group":"식대","category":"기타","memo":"엔마트","amount":10560,"createdAt":1794096000000},{"id":"seed_20261202_food_19","date":"2026-12-02","group":"식대","category":"기타","memo":"메가커피","amount":3900,"createdAt":1794096000000},{"id":"seed_20261206_food_20","date":"2026-12-06","group":"식대","category":"기타","memo":"CU","amount":3600,"createdAt":1794096000000}];
+// 첨부 가계부 원본 51건을 고정 ID로 한 번만 추가합니다.
+const knownExpenseIds=new Set(expenses.map(x=>x.id));
+for(const item of screenshotSeed){if(!knownExpenseIds.has(item.id))expenses.push(item);}
+localStorage.setItem(EXPENSE_KEY,JSON.stringify(expenses));
+let budgets={};try{budgets=JSON.parse(localStorage.getItem(BUDGET_KEY)||'{}')}catch(e){}
+const money=n=>Number(n||0).toLocaleString('ko-KR')+'원';
+// 급여일은 매월 10일. 10일이 토·일요일이면 직전 금요일로 당깁니다.
+const paydayFor=(year,monthIndex)=>{const d=new Date(year,monthIndex,10);const dow=d.getDay();if(dow===6)d.setDate(9);else if(dow===0)d.setDate(8);return d};
+// 급여기간 키는 급여가 지급되는 달(급여일이 속한 달)로 관리합니다.
+const cycleKeyForDate=(dateText)=>{const [y,m,d]=String(dateText).split('-').map(Number);const date=new Date(y,m-1,d);let start=paydayFor(y,m-1);if(date<start){const prev=new Date(y,m-2,1);start=paydayFor(prev.getFullYear(),prev.getMonth());}return `${start.getFullYear()}-${pad(start.getMonth()+1)}`};
+const cycleRange=(key)=>{const [y,m]=key.split('-').map(Number);const start=paydayFor(y,m-1);const next=paydayFor(y,m);const end=new Date(next);end.setDate(end.getDate()-1);return {start:iso(start),end:iso(end),label:`${start.getFullYear()}.${pad(start.getMonth()+1)}.${pad(start.getDate())} ~ ${end.getFullYear()}.${pad(end.getMonth()+1)}.${pad(end.getDate())}`}};
+const currentCycle=()=>cycleKeyForDate(iso(new Date()));
+const monthInput=$('homeMonth'), expenseMonthInput=$('expenseMonth');
+monthInput.value=currentCycle();expenseMonthInput.value=currentCycle();$('expenseDate').value=iso(new Date());
+function selectedMonth(){return expenseMonthInput.value||currentCycle()}
+function monthExpenses(){const r=cycleRange(selectedMonth());return expenses.filter(x=>String(x.date||'')>=r.start&&String(x.date||'')<=r.end).sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt)}
+function monthBudget(m=selectedMonth()){return Number(budgets[m]||0)}
+function renderExpense(){
+ const m=selectedMonth(),list=monthExpenses(),sum=list.reduce((a,x)=>a+Number(x.amount||0),0),budget=monthBudget(m),food=list.filter(x=>x.group==='식대'||/식사|식대|음식/.test(x.category)).reduce((a,x)=>a+Number(x.amount||0),0);
+ const range=cycleRange(m);$('ledgerBudget').textContent=money(budget);$('ledgerSpent').textContent=money(sum);$('ledgerRemain').textContent=money(budget-sum);$('ledgerCount').textContent=list.length+'건';$('budgetInput').value=budget||'';$('expenseMonthLabel').textContent=range.label;$('expenseCycleRange').textContent=range.label;$('homeCycleLabel').textContent=range.label;
+ const groupOrder=['민재','생활비','식대'];
+ const grouped=groupOrder.map(g=>({name:g,items:list.filter(x=>(x.group||'생활비')===g)}));
+ $('expenseRows').innerHTML=grouped.map(g=>{const subtotal=g.items.reduce((a,x)=>a+Number(x.amount||0),0);return `<section class="expense-group-card"><div class="expense-group-head"><strong>${safe(g.name)} <span style="font-weight:500;color:#849187">${g.items.length}건</span></strong><b>${money(subtotal)}</b></div><div class="expense-table-wrap"><table class="expense-table"><thead><tr><th style="width:58px">날짜</th><th>내용</th><th style="width:90px">금액</th></tr></thead><tbody>${g.items.map(x=>`<tr class="expense-click-row" data-open-expense-id="${safe(x.id)}" tabindex="0" role="button" aria-label="${safe(x.memo)} 상세 보기"><td class="center">${safe(x.date.slice(5).replace('-','.'))}</td><td>${safe(x.memo)}</td><td class="num">${money(x.amount)}</td></tr>`).join('')||'<tr><td colspan="3" class="center" style="color:#a0aaa1;padding:22px 4px">내역 없음</td></tr>'}</tbody></table></div></section>`}).join('');
+ document.querySelectorAll('[data-open-expense-id]').forEach(row=>{row.onclick=()=>openExpenseEdit(row.dataset.openExpenseId);row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openExpenseEdit(row.dataset.openExpenseId)}}});
+ $('spentTotal').textContent=money(sum);$('foodTotal').textContent=money(food);$('budgetTotal').textContent=money(budget);$('remainingTotal').textContent=money(budget-sum);
+ const recent=[...list].slice(0,5);$('homeRecent').innerHTML=recent.length?recent.map(x=>`<div class="quick-row"><span>${safe(x.date.slice(5).replace('-','.'))} · ${safe(x.memo)}</span><b>${money(x.amount)}</b></div>`).join(''):'<div class="empty">아직 등록된 지출이 없습니다.</div>';
+ const groups={};list.forEach(x=>groups[x.group]=(groups[x.group]||0)+Number(x.amount||0));const max=Math.max(1,...Object.values(groups));$('homeCategories').innerHTML=Object.keys(groups).length?Object.entries(groups).map(([k,v])=>`<div class="category-row"><span>${safe(k)}</span><div class="bar-track"><div class="bar-fill" style="width:${v/max*100}%"></div></div><b>${money(v)}</b></div>`).join(''):'<div class="empty">지출을 입력하면 분석이 표시됩니다.</div>';
+}
+function saveExpenses(){localStorage.setItem(EXPENSE_KEY,JSON.stringify(expenses))}
+let editingExpenseId=null;
+const expenseEditModal=$('expenseEditModal');
+function openExpenseEdit(id){const x=expenses.find(v=>String(v.id)===String(id));if(!x)return;editingExpenseId=x.id;$('editExpenseDate').value=x.date;$('editExpenseGroup').value=x.group||'생활비';$('editExpenseMemo').value=x.memo||'';$('editExpenseAmount').value=x.amount;expenseEditModal.classList.add('open');expenseEditModal.setAttribute('aria-hidden','false')}
+function closeExpenseEdit(){expenseEditModal.classList.remove('open');expenseEditModal.setAttribute('aria-hidden','true');editingExpenseId=null}
+$('expenseEditClose').onclick=closeExpenseEdit;$('cancelExpenseEdit').onclick=closeExpenseEdit;
+expenseEditModal.addEventListener('click',e=>{if(e.target===expenseEditModal)closeExpenseEdit()});
+$('expenseEditForm').addEventListener('submit',e=>{e.preventDefault();if(!editingExpenseId)return;const amount=Number($('editExpenseAmount').value),memo=$('editExpenseMemo').value.trim();if(!memo){alert('내용을 입력해 주세요.');return;}if(!Number.isFinite(amount)||amount===0){alert('금액은 0원이 아닌 숫자로 입력해 주세요.');return;}const idx=expenses.findIndex(v=>String(v.id)===String(editingExpenseId));if(idx<0)return;expenses[idx]={...expenses[idx],date:$('editExpenseDate').value,group:$('editExpenseGroup').value,memo,amount};const updated={...expenses[idx]};const key=cycleKeyForDate(updated.date);expenseMonthInput.value=key;homeMonth.value=key;saveExpenses();if(supabaseClient)syncExpenseRow(updated);closeExpenseEdit();renderExpense()});
+$('deleteExpenseFromEdit').onclick=()=>{if(!editingExpenseId)return;if(!confirm('이 지출 내역을 삭제할까요?'))return;const id=editingExpenseId;expenses=expenses.filter(v=>String(v.id)!==String(id));saveExpenses();if(supabaseClient)supabaseClient.from('household_expenses').delete().eq('id',id).then(({error})=>{if(error)console.warn('가계부 삭제 동기화 실패',error)});closeExpenseEdit();renderExpense()};
+$('expenseDate').addEventListener('change',()=>{const key=cycleKeyForDate($('expenseDate').value);expenseMonthInput.value=key;homeMonth.value=key;renderExpense()});
+$('expenseForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('expenseAmount').value);if(!Number.isFinite(amount)||amount===0){alert('금액은 0원이 아닌 숫자로 입력해 주세요. 환급·정산은 음수로 입력할 수 있습니다.');return;}const entryDate=$('expenseDate').value;expenses.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),date:entryDate,group:$('expenseGroup').value,memo:$('expenseMemo').value.trim(),amount,createdAt:Date.now()});const key=cycleKeyForDate(entryDate);expenseMonthInput.value=key;homeMonth.value=key;saveExpenses();if(supabaseClient)syncExpenseRow(expenses[expenses.length-1]);$('expenseMemo').value='';$('expenseAmount').value='';renderExpense()});
+$('saveBudget').onclick=()=>{budgets[selectedMonth()]=Number($('budgetInput').value||0);localStorage.setItem(BUDGET_KEY,JSON.stringify(budgets));if(supabaseClient)supabaseClient.from('household_budgets').upsert({month_key:selectedMonth(),budget:budgets[selectedMonth()]},{onConflict:'month_key'}).then(({error})=>{if(error)console.warn('예산 동기화 실패',error)});renderExpense()};
+expenseMonthInput.onchange=()=>{homeMonth.value=expenseMonthInput.value;renderExpense()};homeMonth.onchange=()=>{expenseMonthInput.value=homeMonth.value;renderExpense()};
+function switchPage(page){document.querySelector('.mobile-bottom-nav').style.display=page==='meal'?'grid':'none';document.querySelectorAll('.page-view').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.app-nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('homePage').classList.toggle('active',page==='home');$('mealPage').classList.toggle('active',page==='meal');$('expensePage').classList.toggle('active',page==='expense');if(page==='meal'){setMobileView('calendar',false);renderAll()}if(page==='home'||page==='expense')renderExpense();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.app-nav button').forEach(b=>b.addEventListener('click',()=>switchPage(b.dataset.page)));
+document.querySelector('.mobile-bottom-nav').style.display='none';
+renderExpense();
+
+async function syncExpenseRow(x){
+ const {error}=await supabaseClient.from('household_expenses').upsert({id:x.id,expense_date:x.date,group_name:x.group,category:x.category||'',memo:x.memo,amount:x.amount,created_at:new Date(x.createdAt||Date.now()).toISOString()},{onConflict:'id'});
+ if(error){console.warn('가계부 저장 동기화 실패',error);$('expenseSyncHint').textContent='클라우드 저장 실패: Supabase SQL 설정을 확인해 주세요.';}
+}
+async function initializeExpenseCloud(){
+ if(!supabaseClient){$('expenseSyncHint').textContent='Supabase 연결 실패 · 현재 가계부는 이 기기에 저장됩니다.';return;}
+ try{
+  const [{data:rows,error:e1},{data:budgetRows,error:e2}]=await Promise.all([supabaseClient.from('household_expenses').select('*'),supabaseClient.from('household_budgets').select('*')]);
+  if(e1)throw e1;if(e2)throw e2;
+  const cloud=(rows||[]).map(x=>({id:x.id,date:x.expense_date,group:x.group_name,category:x.category||'',memo:x.memo,amount:Number(x.amount),createdAt:new Date(x.created_at).getTime()||Date.now()}));
+  const byId=new Map(cloud.map(x=>[x.id,x]));expenses.forEach(x=>{if(!byId.has(x.id))byId.set(x.id,x)});expenses=[...byId.values()];saveExpenses();
+  (budgetRows||[]).forEach(x=>{budgets[x.month_key]=Number(x.budget)});localStorage.setItem(BUDGET_KEY,JSON.stringify(budgets));
+  const localOnly=expenses.filter(x=>!cloud.some(c=>c.id===x.id));for(const x of localOnly)await syncExpenseRow(x);
+  $('expenseSyncHint').textContent='온라인 연결 완료 · PC와 모바일에서 가계부가 동기화됩니다.';
+  renderExpense();
+  supabaseClient.channel('household-expenses-live').on('postgres_changes',{event:'*',schema:'public',table:'household_expenses'},payload=>{
+   const row=payload.new||payload.old;if(!row?.id)return;
+   if(payload.eventType==='DELETE')expenses=expenses.filter(x=>x.id!==row.id);
+   else{const x={id:row.id,date:row.expense_date,group:row.group_name,category:row.category,memo:row.memo,amount:Number(row.amount),createdAt:new Date(row.created_at).getTime()||Date.now()};const i=expenses.findIndex(y=>y.id===x.id);if(i>=0)expenses[i]=x;else expenses.push(x)}
+   saveExpenses();renderExpense();
+  }).subscribe();
+ }catch(error){console.warn('가계부 클라우드 초기화 실패',error);$('expenseSyncHint').textContent='가계부 클라우드 테이블 설정이 필요합니다. 동봉된 SQL을 Supabase에서 실행해 주세요. 현재 기록은 이 기기에 보관됩니다.';}
+}
+initializeCloudSync().then(initializeExpenseCloud);
 </script>
+
+
+
 </body>
 </html>
