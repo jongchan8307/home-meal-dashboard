@@ -517,27 +517,66 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .expense-modal-actions .cancel-edit{background:#eef2ed;color:#526257}
 .expense-modal-actions .save-edit{background:#456b54;color:#fff;flex:1}
 
+
+
+/* =========================================================
+   TABLE NOTE · Rebuild 2026 — unified visual system
+   기존 데이터/동기화 로직은 유지하고 UI만 전면 정리
+   ========================================================= */
+:root{--bg:#f3f5f2;--paper:#ffffff;--ink:#1f3028;--muted:#78877e;--line:#e5ebe5;--green:#285b43;--green2:#e4efe7;--lime:#f0f5ec;--shadow:0 10px 30px rgba(25,52,36,.055)}
+body{background:linear-gradient(180deg,#edf3ed 0,#f5f6f3 300px,#f5f6f3 100%);font-family:Inter,'Noto Sans KR',system-ui,sans-serif;color:var(--ink);letter-spacing:-.15px}
+.app{max-width:1480px;padding:28px 38px 54px}
+.topbar{padding:4px 2px 20px;margin-bottom:16px;border-bottom:1px solid rgba(40,91,67,.1)}
+.brand{gap:13px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#2f7050,#204b38);box-shadow:0 7px 16px #285b4328;font-size:21px}
+.brand-name{font-size:18px;font-weight:900;letter-spacing:-.8px;color:#20382b}.brand-sub{font-size:9px;letter-spacing:1.6px;color:#8b9a90;font-weight:800}
+.today-pill{border:1px solid #e2e9e2;background:#fff;padding:10px 15px;border-radius:12px;font-size:12px;color:#607268;font-weight:700}
+.app-nav{width:100%;display:flex;gap:7px;margin:0 0 25px;padding:6px;background:#e8eee8;border:1px solid #e1e9e1;border-radius:15px}
+.app-nav button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:120px;padding:12px 19px;border-radius:11px;font-size:13px;color:#63746a;transition:.18s ease}
+.app-nav button span{font-size:16px;line-height:1}.app-nav button:hover{background:#f8faf7;color:#285b43}.app-nav button.active{background:#285b43;color:#fff;box-shadow:0 4px 12px #285b4326}
+.dash-welcome{align-items:center;margin-bottom:20px}.dash-welcome h1{font-size:29px;font-weight:900;letter-spacing:-1.4px;color:#20382b}.dash-welcome p{font-size:12px;color:#839087;margin-top:7px}.dash-month{background:#fff;border:1px solid var(--line);padding:6px 8px 6px 12px;border-radius:12px;box-shadow:0 3px 12px #233b2a08}.dash-month input{border:0;background:transparent;font-weight:800;color:#345642;outline:none}.dash-month small{font-size:10px;color:#89968e;white-space:nowrap}
+.summary-grid{gap:14px;margin-bottom:15px}.summary-card{position:relative;overflow:hidden;border:1px solid #e5ebe5;border-radius:18px;padding:20px 21px;box-shadow:0 5px 18px rgba(31,58,40,.035);min-height:122px}.summary-card:after{content:"";position:absolute;width:76px;height:76px;border-radius:50%;right:-24px;top:-29px;background:#edf4ed}.summary-card .label{font-size:11px;color:#7d8c82;font-weight:800}.summary-card .value{font-size:25px;font-weight:900;letter-spacing:-1px;color:#253e30;margin-top:13px;font-variant-numeric:tabular-nums}.summary-card .sub{font-size:10px;color:#9aa69e;margin-top:5px}.summary-card.highlight{background:linear-gradient(135deg,#2d6849,#214b37);border-color:#285b43;box-shadow:0 8px 20px #285b4320}.summary-card.highlight:after{background:rgba(255,255,255,.07)}.summary-card.highlight .value{color:#fff}.summary-card.highlight .label,.summary-card.highlight .sub{color:#d2e4d7}
+.budget-progress-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:0 0 16px;box-shadow:var(--shadow)}.budget-progress-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.budget-progress-head .eyebrow{font-size:9px;letter-spacing:1.5px;font-weight:900;color:#8da092}.budget-progress-head h2{font-size:15px;margin:5px 0 4px;color:#294533}.budget-progress-head p{font-size:11px;color:#8b9990;margin:0}.budget-progress-head>strong{font-size:25px;color:#285b43;font-weight:900}.budget-progress-track{height:10px;background:#edf2ed;border-radius:20px;overflow:hidden;margin:17px 0 10px}.budget-progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#78a984,#285b43);transition:width .25s ease}.budget-progress-fill.over{background:linear-gradient(90deg,#e3a06b,#c45d4f)}.budget-progress-foot{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#829087;font-weight:700}
+.dash-columns{gap:15px}.dash-panel,.panel{background:#fff;border:1px solid #e5ebe5;border-radius:18px;box-shadow:var(--shadow)}.dash-panel{padding:21px}.dash-panel h2{font-size:15px;font-weight:900;color:#294533;margin-bottom:13px}.quick-row{padding:13px 0;font-size:12px}.quick-row span{color:#738278}.quick-row b{color:#2d4937;font-variant-numeric:tabular-nums}
+#mealPage .panel{border-radius:19px;padding:22px}.panel-title{font-size:17px;color:#294533;font-weight:900}.panel-caption{color:#8a978e;font-size:11px}.month-day{border-radius:11px;border-color:#e8eee8;min-height:116px;transition:border-color .15s,box-shadow .15s}.month-day:hover:not(.blank){border-color:#91b29a;box-shadow:0 3px 10px #285b430c}.month-day.is-today{background:#f2f7f1;border-color:#a9c4ae}.month-day.is-selected{outline:2px solid #285b43}.month-entry{border-radius:6px;background:#eff5ee;border-color:#e5eee4;color:#385844}.form-panel{background:#f4f8f2!important;border-color:#e1ebe0!important}.form-panel .field input,.form-panel .field textarea{background:#fff;border-color:#dfe8df;border-radius:10px}.save-btn{background:#285b43;border-radius:11px;box-shadow:0 5px 12px #285b4320}.save-btn:hover{background:#214b37}
+.expense-layout{grid-template-columns:minmax(260px,.72fr) minmax(0,1.8fr);gap:15px}.expense-layout .dash-panel{padding:21px}.expense-form{gap:12px}.expense-form input,.expense-form select{border:1px solid #e0e8e0;border-radius:10px;padding:12px;background:#fbfcfa}.expense-form input:focus,.expense-form select:focus{outline:0;border-color:#82a88c;box-shadow:0 0 0 3px #82a88c20}.expense-form button{background:#285b43;border-radius:10px;min-height:44px}.expense-group-card{border-radius:13px;border-color:#e6ece6}.expense-group-head{background:#f1f6f0;padding:12px}.expense-group-head strong,.expense-group-head b{color:#31543d}.expense-table th{background:#f5f8f4;color:#607367}.expense-table td{color:#43564a}.expense-click-row:hover{background:#f2f7f1}.expense-modal-card{border-radius:20px;padding:24px}.expense-modal-head h3{color:#294533}.expense-modal-actions .save-edit{background:#285b43}
+.sync-status{padding:9px 12px;border:1px solid #e6ece6;border-radius:10px;background:#fff;color:#78877e;font-size:10px;margin:18px 0 0}.footer{padding:8px 3px;color:#a0aaa2}
+@media(max-width:900px){.app{padding:22px 20px 48px}.expense-layout{grid-template-columns:1fr}.expense-groups{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+ .app{padding:12px 12px 92px}.topbar{padding:0 1px 13px;margin-bottom:12px}.logo{width:39px;height:39px}.brand-name{font-size:15px}.brand-sub{font-size:8px}.today-pill{font-size:9px;padding:7px 9px;border-radius:9px}
+ .app-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin-bottom:17px;border-radius:12px}.app-nav button{min-width:0;padding:10px 3px;font-size:11px;gap:4px;border-radius:9px;white-space:nowrap}.app-nav button span{font-size:13px}
+ .dash-welcome{gap:10px;margin-bottom:14px}.dash-welcome h1{font-size:22px;letter-spacing:-1px}.dash-welcome p{font-size:10px;line-height:1.5}.dash-month{width:100%;padding:5px 8px}.dash-month input{font-size:12px;min-width:0}.dash-month small{font-size:9px}
+ .summary-grid{gap:8px;margin-bottom:10px}.summary-card{min-height:100px;padding:13px 12px;border-radius:14px}.summary-card .label{font-size:10px}.summary-card .value{font-size:19px;margin-top:11px}.summary-card .sub{font-size:9px}.summary-card:after{width:54px;height:54px;right:-20px;top:-20px}
+ .budget-progress-panel{padding:14px;border-radius:14px;margin-bottom:10px}.budget-progress-head h2{font-size:13px}.budget-progress-head p{font-size:10px;line-height:1.4}.budget-progress-head>strong{font-size:21px}.budget-progress-track{height:8px;margin:13px 0 8px}.budget-progress-foot{font-size:9px}
+ .dash-columns{grid-template-columns:1fr;gap:10px}.dash-panel{padding:14px;border-radius:14px}.dash-panel h2{font-size:14px}.quick-row{font-size:11px;padding:11px 0}
+ #mealPage .panel{padding:13px;border-radius:15px}.panel-title{font-size:15px}.panel-caption{font-size:10px}.month-day{min-height:43px}.expense-layout{gap:10px}.expense-layout .dash-panel{padding:14px}.expense-groups{grid-template-columns:repeat(3,minmax(225px,1fr));gap:8px}.expense-group-head{padding:10px}.expense-group-head strong,.expense-group-head b{font-size:11px}.expense-table{font-size:10px}.expense-table th,.expense-table td{padding:8px 4px}.expense-form{gap:10px}.expense-form label{font-size:10px}.expense-form input,.expense-form select{font-size:16px;padding:11px}.expense-modal{padding:12px}.expense-modal-card{padding:18px;border-radius:16px}.footer{font-size:9px}.sync-status{font-size:9px;margin-top:12px}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header class="topbar">
-  <div class="brand"><div class="logo">✳</div><div><div class="brand-name">TABLE NOTE</div><div class="brand-sub">OUR HOME MEAL PLANNER</div></div></div>
+  <div class="brand"><div class="logo">✳</div><div><div class="brand-name">우리집 생활</div><div class="brand-sub">HOME LIFE DASHBOARD</div></div></div>
   <div class="top-right"><div class="today-pill" id="todayPill"></div></div>
 </header>
 <nav class="app-nav" aria-label="주요 메뉴">
- <button type="button" class="active" data-page="home">홈 대시보드</button>
- <button type="button" data-page="meal">식단관리</button>
- <button type="button" data-page="expense">가계부</button>
+ <button type="button" class="active" data-page="home"><span>⌂</span> 홈</button>
+ <button type="button" data-page="meal"><span>▦</span> 식단 관리</button>
+ <button type="button" data-page="expense"><span>₩</span> 가계부·예산</button>
 </nav>
 <section id="homePage" class="page-view active">
- <div class="dash-welcome"><div><h1>우리집 생활 대시보드</h1><p>급여일 기준으로 매월 10일부터 다음 달 9일까지 관리합니다.</p></div><div class="dash-month"><input type="month" id="homeMonth"><small id="homeCycleLabel"></small></div></div>
+ <div class="dash-welcome"><div><h1>우리집 생활 대시보드</h1><p>가계 지출과 식단을 한곳에서 관리하세요.</p></div><div class="dash-month"><input type="month" id="homeMonth"><small id="homeCycleLabel"></small></div></div>
  <div class="summary-grid">
   <div class="summary-card"><div class="label">이번 급여기간 생활비 예산</div><div class="value" id="budgetTotal">-</div><div class="sub">설정한 급여기간 예산</div></div>
   <div class="summary-card"><div class="label">이번 급여기간 지출</div><div class="value" id="spentTotal">0원</div><div class="sub">등록된 지출 합계</div></div>
   <div class="summary-card highlight"><div class="label">남은 생활비</div><div class="value" id="remainingTotal">-</div><div class="sub">예산에서 지출을 뺀 금액</div></div>
   <div class="summary-card"><div class="label">이번 급여기간 식비</div><div class="value" id="foodTotal">0원</div><div class="sub">식대 항목 지출</div></div>
  </div>
+ <section class="budget-progress-panel" aria-label="예산 사용 현황">
+  <div class="budget-progress-head"><div><span class="eyebrow">BUDGET TRACKER</span><h2>이번 급여기간 예산 사용 현황</h2><p id="budgetProgressCaption">예산을 설정하면 사용 현황을 확인할 수 있습니다.</p></div><strong id="budgetProgressPercent">0%</strong></div>
+  <div class="budget-progress-track"><div id="budgetProgressFill" class="budget-progress-fill" style="width:0%"></div></div>
+  <div class="budget-progress-foot"><span id="budgetProgressSpent">사용 0원</span><span id="budgetProgressRemain">잔액 -</span></div>
+ </section>
  <div class="dash-columns">
   <section class="dash-panel"><h2>최근 지출 내역</h2><div id="homeRecent" class="quick-list"><div class="empty">아직 등록된 지출이 없습니다.</div></div></section>
   <section class="dash-panel"><h2>구분별 지출</h2><div id="homeCategories" class="category-bars"><div class="empty">지출을 입력하면 분석이 표시됩니다.</div></div></section>
@@ -920,6 +959,7 @@ function renderExpense(){
  $('expenseRows').innerHTML=grouped.map(g=>{const subtotal=g.items.reduce((a,x)=>a+Number(x.amount||0),0);return `<section class="expense-group-card"><div class="expense-group-head"><strong>${safe(g.name)} <span style="font-weight:500;color:#849187">${g.items.length}건</span></strong><b>${money(subtotal)}</b></div><div class="expense-table-wrap"><table class="expense-table"><thead><tr><th style="width:58px">날짜</th><th>내용</th><th style="width:90px">금액</th></tr></thead><tbody>${g.items.map(x=>`<tr class="expense-click-row" data-open-expense-id="${safe(x.id)}" tabindex="0" role="button" aria-label="${safe(x.memo)} 상세 보기"><td class="center">${safe(x.date.slice(5).replace('-','.'))}</td><td>${safe(x.memo)}</td><td class="num">${money(x.amount)}</td></tr>`).join('')||'<tr><td colspan="3" class="center" style="color:#a0aaa1;padding:22px 4px">내역 없음</td></tr>'}</tbody></table></div></section>`}).join('');
  document.querySelectorAll('[data-open-expense-id]').forEach(row=>{row.onclick=()=>openExpenseEdit(row.dataset.openExpenseId);row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openExpenseEdit(row.dataset.openExpenseId)}}});
  $('spentTotal').textContent=money(sum);$('foodTotal').textContent=money(food);$('budgetTotal').textContent=money(budget);$('remainingTotal').textContent=money(budget-sum);
+ const pct=budget>0?Math.min(100,Math.max(0,sum/budget*100)):0;const progressFill=$('budgetProgressFill');if(progressFill)progressFill.style.width=pct+'%';if($('budgetProgressPercent'))$('budgetProgressPercent').textContent=budget>0?Math.round(sum/budget*100)+'%':'-';if($('budgetProgressCaption'))$('budgetProgressCaption').textContent=budget>0?(sum>budget?'설정한 예산을 초과했습니다. 지출 내역을 확인해 보세요.':'예산 대비 지출 흐름을 확인할 수 있습니다.'):'가계부에서 급여기간 예산을 먼저 설정해 주세요.';if($('budgetProgressSpent'))$('budgetProgressSpent').textContent='사용 '+money(sum);if($('budgetProgressRemain'))$('budgetProgressRemain').textContent='잔액 '+money(budget-sum);if(progressFill)progressFill.classList.toggle('over',budget>0&&sum>budget);
  const recent=[...list].slice(0,5);$('homeRecent').innerHTML=recent.length?recent.map(x=>`<div class="quick-row"><span>${safe(x.date.slice(5).replace('-','.'))} · ${safe(x.memo)}</span><b>${money(x.amount)}</b></div>`).join(''):'<div class="empty">아직 등록된 지출이 없습니다.</div>';
  const groups={};list.forEach(x=>groups[x.group]=(groups[x.group]||0)+Number(x.amount||0));const max=Math.max(1,...Object.values(groups));$('homeCategories').innerHTML=Object.keys(groups).length?Object.entries(groups).map(([k,v])=>`<div class="category-row"><span>${safe(k)}</span><div class="bar-track"><div class="bar-fill" style="width:${v/max*100}%"></div></div><b>${money(v)}</b></div>`).join(''):'<div class="empty">지출을 입력하면 분석이 표시됩니다.</div>';
 }
