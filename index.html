@@ -468,6 +468,17 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .past-weeks-control{display:flex;justify-content:center;margin:0 0 10px}
 .past-weeks-control button{border:1px solid var(--line);background:#f7f9f6;color:#607565;border-radius:20px;padding:7px 15px;font-size:12px;font-weight:700;cursor:pointer}
 .month-grid.hide-past-weeks>.past-week{display:none !important}
+
+/* Menu entries: remove colored menu backgrounds for a clean calendar. */
+.month-entry,.month-entry.meal-empty,.month-entry b{background:transparent !important;border-color:transparent !important}
+.month-entry{border:0 !important;padding-left:2px;padding-right:2px}
+@media(max-width:620px){
+ body.mobile-calendar .month-day .month-entry,
+ body.mobile-calendar .month-day .morning-entry,
+ body.mobile-calendar .month-day .lunch-entry,
+ body.mobile-calendar .month-day .dinner-entry{background:transparent !important}
+}
+@media(min-width:621px){.past-weeks-control{display:none !important}}
 </style>
 </head>
 <body>
@@ -588,9 +599,10 @@ function renderMonth(){
  $('monthLabel').textContent=`${year}년 ${month+1}월`;
  const isCurrentMonth=monthOffset===0;
  const currentWeek=isCurrentMonth?Math.floor((((first.getDay()+6)%7)+now.getDate()-1)/7):0;
- $('pastWeeksControl').style.display=isCurrentMonth&&currentWeek>0?'flex':'none';
+ const isMobileCalendar=window.matchMedia('(max-width: 620px)').matches;
+ $('pastWeeksControl').style.display=isMobileCalendar&&isCurrentMonth&&currentWeek>0?'flex':'none';
  $('togglePastWeeks').textContent=showPastWeeks?'지난 주 숨기기':'지난 주 보기';
- $('monthGrid').classList.toggle('hide-past-weeks',isCurrentMonth&&!showPastWeeks);
+ $('monthGrid').classList.toggle('hide-past-weeks',isMobileCalendar&&isCurrentMonth&&!showPastWeeks);
  let offset=(first.getDay()+6)%7,days=new Date(year,month+1,0).getDate(),cells=[];
  ['월','화','수','목','금','토','일'].forEach((w,i)=>cells.push(`<div class="month-weekday ${i===5?'sat':i===6?'sun':''}">${w}</div>`));
  for(let i=0;i<offset;i++)cells.push(`<div class="month-day blank ${isCurrentMonth&&currentWeek>0?'past-week':''}"></div>`);
@@ -605,7 +617,7 @@ function renderMonth(){
   };
   let entries=isWeekend
    ? (hasWeekendMeal?['아침','점심','저녁'].map((k,i)=>makeMealEntry(k,['아','점','저'][i])).join(''):'')
-   : Object.entries(r).filter(([k,v])=>k!=='_special'&&String(v||'').trim()).map(([k,v])=>`<div class="month-entry dinner-entry weekday-entry"><b class="meal-full">${safe(k)}</b><b class="meal-short">저</b><span>${safe(v)}</span></div>`).join('');
+   : Object.entries(r).filter(([k,v])=>k!=='_special'&&String(v||'').trim()).map(([k,v])=>`<div class="month-entry dinner-entry weekday-entry"><span>${safe(v)}</span></div>`).join('');
   let marks='';
   if(holiday)marks+=`<span class="day-mark holiday-mark">${safe(holiday)}</span>`;
   if(key===resetKey)marks+=`<span class="day-mark reset-mark">생비 리셋</span>`;
