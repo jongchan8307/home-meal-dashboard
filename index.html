@@ -551,6 +551,38 @@ body{background:linear-gradient(180deg,#edf3ed 0,#f5f6f3 300px,#f5f6f3 100%);fon
  #mealPage .panel{padding:13px;border-radius:15px}.panel-title{font-size:15px}.panel-caption{font-size:10px}.month-day{min-height:43px}.expense-layout{gap:10px}.expense-layout .dash-panel{padding:14px}.expense-groups{grid-template-columns:repeat(3,minmax(225px,1fr));gap:8px}.expense-group-head{padding:10px}.expense-group-head strong,.expense-group-head b{font-size:11px}.expense-table{font-size:10px}.expense-table th,.expense-table td{padding:8px 4px}.expense-form{gap:10px}.expense-form label{font-size:10px}.expense-form input,.expense-form select{font-size:16px;padding:11px}.expense-modal{padding:12px}.expense-modal-card{padding:18px;border-radius:16px}.footer{font-size:9px}.sync-status{font-size:9px;margin-top:12px}
 }
 
+/* Mobile: show user-entered special-day labels in each calendar cell. */
+@media(max-width:620px){
+  body.mobile-calendar .month-day .day-head{
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center;
+    gap:2px 3px;
+    min-height:0;
+    height:auto;
+    max-height:none;
+    overflow:visible !important;
+    margin-bottom:2px;
+  }
+  body.mobile-calendar .month-day .day-mark.special-mark{
+    display:block !important;
+    flex:0 0 100%;
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+    padding:1px 2px;
+    margin:0;
+    border-radius:3px;
+    font-size:6.5px;
+    line-height:1.25;
+    white-space:normal;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    overflow-wrap:anywhere;
+    background:#fff1d8;
+    color:#925713;
+  }
+}
 </style>
 </head>
 <body>
