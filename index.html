@@ -711,6 +711,37 @@ body{background:#f3f5f7;color:#1d2935;font-family:Inter,'Noto Sans KR',system-ui
  .footer{font-size:9px}
 }
 
+/* 홈의 예산 사용 현황 패널은 PC·모바일 모두 제거 */
+
+
+/* Mobile primary navigation: clear, separated segmented cards */
+@media(max-width:620px){
+  .app-nav{
+    display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px !important;
+    width:100%; padding:0 !important; margin:2px 0 20px !important;
+    background:transparent !important; border:0 !important; border-radius:0 !important;
+  }
+  .app-nav button{
+    min-width:0 !important; min-height:66px; padding:9px 3px 8px !important;
+    display:flex !important; flex-direction:column; justify-content:center; align-items:center;
+    gap:5px !important; white-space:nowrap;
+    background:#fff !important; color:#52616b !important;
+    border:1px solid #d8e1e7 !important; border-bottom:3px solid #cbd6de !important;
+    border-radius:13px !important; font-size:12px !important; font-weight:800;
+    box-shadow:0 2px 6px rgba(30,50,65,.06);
+  }
+  .app-nav button span{
+    display:flex; align-items:center; justify-content:center; width:27px; height:27px;
+    border-radius:9px; background:#edf2f5; color:#526b7a;
+    font-size:16px !important; line-height:1;
+  }
+  .app-nav button.active{
+    background:#203b46 !important; color:#fff !important;
+    border-color:#203b46 !important; border-bottom-color:#142b34 !important;
+    box-shadow:0 5px 12px rgba(32,59,70,.20); transform:translateY(-1px);
+  }
+  .app-nav button.active span{background:rgba(255,255,255,.16);color:#fff}
+}
 </style>
 </head>
 <body>
@@ -732,11 +763,6 @@ body{background:#f3f5f7;color:#1d2935;font-family:Inter,'Noto Sans KR',system-ui
   <div class="summary-card highlight"><div class="label">남은 생활비</div><div class="value" id="remainingTotal">-</div><div class="sub">예산에서 지출을 뺀 금액</div></div>
   <div class="summary-card"><div class="label">이번 급여기간 식비</div><div class="value" id="foodTotal">0원</div><div class="sub">식대 항목 지출</div></div>
  </div>
- <section class="budget-progress-panel" aria-label="예산 사용 현황">
-  <div class="budget-progress-head"><div><span class="eyebrow">BUDGET TRACKER</span><h2>이번 급여기간 예산 사용 현황</h2><p id="budgetProgressCaption">예산을 설정하면 사용 현황을 확인할 수 있습니다.</p></div><strong id="budgetProgressPercent">0%</strong></div>
-  <div class="budget-progress-track"><div id="budgetProgressFill" class="budget-progress-fill" style="width:0%"></div></div>
-  <div class="budget-progress-foot"><span id="budgetProgressSpent">사용 0원</span><span id="budgetProgressRemain">잔액 -</span></div>
- </section>
  <div class="dash-columns">
   <section class="dash-panel"><h2>최근 지출 내역</h2><div id="homeRecent" class="quick-list"><div class="empty">아직 등록된 지출이 없습니다.</div></div></section>
   <section class="dash-panel"><h2>구분별 지출</h2><div id="homeCategories" class="category-bars"><div class="empty">지출을 입력하면 분석이 표시됩니다.</div></div></section>
